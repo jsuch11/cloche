@@ -184,6 +184,22 @@ linear-gradient(90deg,var(--ink) 0.0% 1.6%,transparent 1.6% 3.2%,var(--ink) 3.2%
 .col.out .why strong{color:var(--ink)}
 .col.out .mark{position:absolute;right:-48px;bottom:-62px;width:190px;color:var(--red);opacity:.22;transform:rotate(-14deg);pointer-events:none}
 
+/* ================= COMPARE: Cloche vs an AI driving the mail app ================= */
+.cmp{margin-top:56px;background:var(--sheet);border:1px solid var(--hair);border-radius:20px;overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{padding:18px 24px;text-align:left;vertical-align:top;border-top:1px solid var(--hair)}
+.cmp thead th{border-top:0;padding-block:20px 16px;font-size:15px;font-weight:600;color:var(--soft)}
+.cmp thead th.us{color:var(--ink);font-size:17px}
+.cmp thead th.us span{display:inline-flex;align-items:center;gap:9px}
+.cmp thead th.us svg{width:24px;height:24px}
+.cmp tbody th{width:22%;font-weight:600;color:var(--ink)}
+.cmp .us{background:color-mix(in srgb,var(--yellow) 22%,var(--sheet))}
+.cmp td b{display:block;font-weight:600;color:var(--ink)}
+.cmp td small{display:block;margin-top:3px;font-size:14.5px;color:var(--soft);line-height:1.45}
+.cmp td.them b{color:var(--ink)}
+.cmp td.risk b{color:var(--red)}
+.cmpNote{margin-top:18px;font-size:15px;color:var(--soft);max-width:52em}
+
 /* ================= PRIVACY: envelope lining ================= */
 .lining{max-width:1340px;margin-inline:auto;border-radius:28px;color:#fff;position:relative;overflow:hidden;background:var(--lining)}
 .lining::before{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;
@@ -299,6 +315,15 @@ footer a:hover{color:#fff;text-decoration:underline}
   .step > .node{grid-column:1;grid-row:1 / span 4;align-self:start}
   .fineList div{grid-template-columns:minmax(0,1fr);gap:4px}
   .footIn{grid-template-columns:minmax(0,1fr)}
+  .cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto}
+  .cmp thead{display:none}
+  .cmp tbody tr{border-top:1px solid var(--hair);padding:6px 0}
+  .cmp tbody tr:first-child{border-top:0}
+  .cmp tbody th{border-top:0;padding:16px 20px 6px;font-size:17px;width:auto}
+  .cmp td{border-top:0;padding:10px 20px}
+  .cmp td.us{margin:0 12px;border-radius:10px}
+  .cmp td::before{content:attr(data-label);display:block;font:600 13px Geist,sans-serif;color:var(--soft);margin-bottom:2px}
+  .cmp td.us::before{color:var(--yellow-ink)}
 }
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important}
@@ -342,6 +367,7 @@ footer a:hover{color:#fff;text-decoration:underline}
     <nav class="navLinks" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#window">What it can do</a>
+      <a href="#compare">Why Cloche</a>
       <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/jsuch11/cloche">GitHub</a>
@@ -479,6 +505,53 @@ footer a:hover{color:#fff;text-decoration:underline}
           <svg class="mark inked" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="50" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="55" cy="55" r="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="55" y="61" text-anchor="middle" font-family="Geist, sans-serif" font-size="16" font-weight="800" fill="currentColor">VOID</text></svg>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec gut" id="compare" aria-labelledby="h-cmp" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="h-cmp">Why not let the AI<br>drive your Mail app?</h2>
+      <p class="lead">Claude can also work your Mac's apps by looking at the screen and clicking, Mail or Outlook included. Useful for many things, and the wrong tool for reading your mail.</p>
+      <div class="cmp">
+        <table>
+          <thead>
+            <tr><th scope="col"><span class="sr">Question</span></th><th scope="col" class="us"><span><svg aria-hidden="true"><use href="#mark"/></svg>Cloche</span></th><th scope="col">An AI driving Mail or Outlook</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Sending and deleting</th>
+              <td class="us" data-label="Cloche"><b>Impossible through Cloche</b><small>The tools to send, reply, move or delete are never loaded.</small></td>
+              <td class="them risk" data-label="An AI driving your mail app"><b>Possible, one click away</b><small>It sees the same Send and Delete buttons you do, so a wrong click lands in your mailbox.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Searching</th>
+              <td class="us" data-label="Cloche"><b>Every account in one go</b><small>Searches run on your providers' servers, across all your mailboxes at once.</small></td>
+              <td class="them" data-label="An AI driving your mail app"><b>One account, one screen at a time</b><small>It scrolls and reads the window like a person would.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">What it can read</th>
+              <td class="us" data-label="Cloche"><b>Whole messages, threads, attachments</b><small>Claude gets the text itself, not a picture of it.</small></td>
+              <td class="them" data-label="An AI driving your mail app"><b>What fits on the screen</b><small>Long threads and attachments mean more scrolling, clicking and screenshots.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Your Mac meanwhile</th>
+              <td class="us" data-label="Cloche"><b>Yours</b><small>Nothing opens, nothing moves. You keep working.</small></td>
+              <td class="them" data-label="An AI driving your mail app"><b>Borrowed</b><small>The mail app has to stay open and in front while the AI clicks around.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Unread mail</th>
+              <td class="us" data-label="Cloche"><b>Stays unread</b><small>Reading uses IMAP “peek”: your unread count doesn't change.</small></td>
+              <td class="them" data-label="An AI driving your mail app"><b>Usually marked as read</b><small>Opening a message in a mail app normally marks it read.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Setup</th>
+              <td class="us" data-label="Cloche"><b>About five minutes</b><small>An app password per account, then one form in Claude Desktop.</small></td>
+              <td class="them" data-label="An AI driving your mail app"><b>Nothing to install</b><small>If you allow Claude to control your screen, it works with any app, Outlook included.</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmpNote">Cloche reads Gmail, Google Workspace, Infomaniak, iCloud and most IMAP mailboxes. Outlook.com and Microsoft 365 mailboxes aren't supported yet, so for those, driving the app is the only option today.</p>
     </div>
   </section>
 

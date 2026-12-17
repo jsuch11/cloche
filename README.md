@@ -14,6 +14,21 @@ You'd like to ask Claude “find the invoices I got in December” across your p
 - **Finds your servers for you.** Business address on a custom domain? Cloche looks up who handles its mail.
 - **No Terminal.** One file, a double-click, a form in Claude Desktop. No Node, no Homebrew.
 
+## Why not let Claude drive your Mail app?
+
+Claude can also work your Mac's apps by looking at the screen and clicking, Mail and Outlook included. For reading mail, Cloche is the better tool:
+
+| | Cloche | An AI driving Mail or Outlook |
+|---|---|---|
+| Sending and deleting | Impossible through Cloche: the tools are never loaded | One click away: it sees the same Send and Delete buttons you do |
+| Searching | Every account at once, on your providers' servers | One account, one screen at a time |
+| What it reads | Whole messages, threads and attachments as text | What fits on the screen |
+| Your Mac meanwhile | Free: nothing opens, nothing moves | The mail app must stay open and in front |
+| Unread mail | Stays unread (IMAP peek) | Usually marked as read when opened |
+| Setup | About five minutes: an app password per account | Nothing to install, works with any app |
+
+Outlook.com and Microsoft 365 mailboxes aren't supported by Cloche yet; for those, driving the app is the only option today.
+
 ## Install
 
 1. **Make an app password** for each mailbox: [Google](https://myaccount.google.com/apppasswords) (needs 2-step verification), Infomaniak (Manager → your profile's security settings → app passwords), [iCloud](https://account.apple.com) (Sign-In and Security → App-Specific Passwords).
