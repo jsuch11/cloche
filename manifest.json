@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "cloche",
   "display_name": "Cloche",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your inbox, under glass. Let Claude search and read all your mailboxes (Gmail, Infomaniak, iCloud…). It can't send, reply, move or delete.",
   "long_description": "Connects up to 5 mailboxes to Claude Desktop, **read-only**.\n\n- Claude can search, read messages and threads, and open attachments (up to 5 MB).\n- Claude **can't** send, reply, forward, move, flag or delete: those tools are never loaded.\n- App passwords are kept in your Mac's Keychain by Claude Desktop, never written to a file.\n- Each address's server is found automatically (Gmail and Google Workspace, Infomaniak, iCloud, Yahoo, Fastmail, GMX, Zoho, Swisscom, Hostpoint, OVH), including custom domains.\n\nNot supported: Outlook, Hotmail and Microsoft 365 (Microsoft no longer accepts app passwords), Proton Mail.\n\nBuilt on email-mcp 0.6.0 by codefuturist (LGPL-3.0), bundled unmodified. https://usecloche.app",
   "author": {

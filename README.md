@@ -9,7 +9,7 @@ Let Claude search and read all your mailboxes. It can't send, reply, move or del
 
 You'd like to ask Claude “find the invoices I got in December” across your personal Gmail, your business address and your iCloud. You'd rather not hand your mail to an AI that can also send, reply or delete. Cloche is a Claude Desktop extension that gives Claude the first and not the second.
 
-- **Every mailbox at once.** Up to five accounts: Gmail, Google Workspace, Infomaniak, iCloud, Yahoo, Fastmail, GMX, Zoho, Swisscom, Hostpoint, OVH, or any IMAP server.
+- **Every mailbox at once.** Up to five accounts: Gmail, Google Workspace, Infomaniak, iCloud, Swisscom (bluewin), Yahoo, Fastmail, GMX, Zoho, Hostpoint, OVH, Orange, Free, La Poste, web.de, T-Online and hundreds more found through Thunderbird's directory, or any IMAP server.
 - **Read-only by construction.** The tools that send, reply, forward, move, flag or delete are never loaded, so Claude can't call them. Reading uses IMAP “peek”, so messages aren't even marked as read.
 - **Finds your servers for you.** Business address on a custom domain? Cloche looks up who handles its mail.
 - **No Terminal.** One file, a double-click, a form in Claude Desktop. No Node, no Homebrew.
@@ -42,7 +42,7 @@ Requires macOS (Apple silicon or Intel) and Claude Desktop.
 
 ## Privacy
 
-Your Mac talks directly to your mail provider; there is no Cloche server, account or analytics in the extension. App passwords are kept in your Mac's Keychain by Claude Desktop. Mail is fetched only when you ask Claude something, and what Claude reads becomes part of that conversation, like anything you paste. A local cache lives in `~/Library/Application Support/Cloche`.
+Your Mac talks directly to your mail provider; there is no Cloche server, account or analytics in the extension. For an unfamiliar provider, Cloche looks up its server settings in Mozilla's public Thunderbird directory (ISPDB), sending only the domain name. App passwords are kept in your Mac's Keychain by Claude Desktop. Mail is fetched only when you ask Claude something, and what Claude reads becomes part of that conversation, like anything you paste. A local cache lives in `~/Library/Application Support/Cloche`.
 
 ## Honest fine print
 

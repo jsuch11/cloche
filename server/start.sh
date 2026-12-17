@@ -83,7 +83,7 @@ provider_yahoo()      { set_provider "Yahoo" imap.mail.yahoo.com 993 smtp.mail.y
 provider_fastmail()   { set_provider "Fastmail" imap.fastmail.com 993 smtp.fastmail.com 465; }
 provider_gmx()        { set_provider "GMX" imap.gmx.net 993 mail.gmx.net 465; }
 provider_zoho()       { set_provider "Zoho" imap.zoho.com 993 smtp.zoho.com 465; }
-provider_bluewin()    { set_provider "Swisscom (bluewin)" imap.bluewin.ch 993 smtpauths.bluewin.ch 465; }
+provider_bluewin()    { set_provider "Swisscom (bluewin)" imaps.bluewin.ch 993 smtpauths.bluewin.ch 465; }
 provider_hostpoint()  { set_provider "Hostpoint" imap.mail.hostpoint.ch 993 asmtp.mail.hostpoint.ch 465; }
 provider_ovh()        { set_provider "OVH" ssl0.ovh.net 993 ssl0.ovh.net 465; }
 provider_microsoft()  {
@@ -113,6 +113,29 @@ apply_override() {
 	return 1
 }
 
+# Mozilla Thunderbird's public directory of mail settings (ISPDB).
+# Only the domain name is sent, never the address or the password.
+ispdb_lookup() {
+	local d="$1" x h p sh sp pw oa
+	x="$(/usr/bin/curl -fsS --max-time 6 "https://autoconfig.thunderbird.net/v1.1/$d" 2>/dev/null)" || return 1
+	[ -n "$x" ] || return 1
+	xp() { printf '%s' "$x" | /usr/bin/xmllint --xpath "$1" - 2>/dev/null; }
+	h="$(xp 'string((//incomingServer[@type="imap"])[1]/hostname)')"
+	p="$(xp 'string((//incomingServer[@type="imap"])[1]/port)')"
+	[ -n "$h" ] && [ -n "$p" ] || return 1
+	sh="$(xp 'string((//outgoingServer[@type="smtp"])[1]/hostname)')"
+	sp="$(xp 'string((//outgoingServer[@type="smtp"])[1]/port)')"
+	pw="$(xp 'count((//incomingServer[@type="imap"])[1]/authentication[.="password-cleartext" or .="password-encrypted"])')"
+	oa="$(xp 'count((//incomingServer[@type="imap"])[1]/authentication[.="OAuth2"])')"
+	h="$(printf '%s' "$h" | sed "s/%EMAILDOMAIN%/$d/g")"
+	sh="$(printf '%s' "${sh:-$h}" | sed "s/%EMAILDOMAIN%/$d/g")"
+	set_provider "$d (Thunderbird directory)" "$h" "$p" "$sh" "${sp:-465}"
+	if [ "${pw:-0}" = "0" ] && [ "${oa:-0}" != "0" ]; then
+		UNSUPPORTED="This provider requires a sign-in (OAuth) instead of an app password: not supported yet."
+	fi
+	return 0
+}
+
 detect_provider() {
 	local email="$1" domain mx
 	domain="${email##*@}"
@@ -133,6 +156,9 @@ detect_provider() {
 		proton.me|protonmail.com|protonmail.ch|pm.me) provider_proton; return 0 ;;
 	esac
 
+	# Not a well-known address: ask Thunderbird's directory about the domain.
+	if ispdb_lookup "$domain"; then return 0; fi
+
 	# Custom domain: ask DNS who receives its mail.
 	mx="$(lower "$(/usr/bin/dig +short +time=3 +tries=2 MX "$domain" 2>/dev/null | tr '\n' ' ')")"
 	if [ -z "$mx" ]; then
@@ -152,7 +178,14 @@ detect_provider() {
 		*outlook.com*|*office365*|*microsoft*) provider_microsoft ;;
 		*protonmail.ch*|*proton.me*) provider_proton ;;
 		"") return 1 ;;
-		*) return 2 ;;
+		*)
+			# Unknown mail host: look up its own domain in Thunderbird's directory
+			# (e.g. mx01.mail.example.net -> example.net).
+			local mxhost base
+			mxhost="$(printf '%s' "$mx" | tr ' ' '\n' | grep -E '[a-z]' | grep -v -E '^[0-9]+$' | head -1 | sed 's/\.$//')"
+			base="$(printf '%s' "$mxhost" | awk -F. 'NF>=2{print $(NF-1)"."$NF}')"
+			if [ -n "$base" ] && ispdb_lookup "$base"; then return 0; fi
+			return 2 ;;
 	esac
 	return 0
 }
