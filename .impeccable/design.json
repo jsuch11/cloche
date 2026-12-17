@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T13:14:15+00:00",
+  "title": "Design System: Cloche",
+  "extensions": {
+    "colorMeta": {
+      "letterbox-yellow": {
+        "role": "primary",
+        "displayName": "Letterbox Yellow",
+        "canonical": "#ffc627",
+        "tonalRamp": [
+          "#40330c",
+          "#71570e",
+          "#a67e0c",
+          "#ecaf03",
+          "#f6c53c",
+          "#f1d37e",
+          "#f3e4ba",
+          "#faf6eb"
+        ]
+      },
+      "navy-ink": {
+        "role": "primary",
+        "displayName": "Navy Ink",
+        "canonical": "#0e1a2b",
+        "tonalRamp": [
+          "#192434",
+          "#273b59",
+          "#325281",
+          "#3d6eb3",
+          "#6a91c8",
+          "#9ab3d5",
+          "#c8d4e5",
+          "#eef2f6"
+        ]
+      },
+      "navy-ink-lift": {
+        "role": "primary",
+        "displayName": "Navy Ink Lift",
+        "canonical": "#1c2c45",
+        "tonalRamp": [
+          "#1b2431",
+          "#2b3b55",
+          "#39527a",
+          "#476da9",
+          "#7290c0",
+          "#9fb2d0",
+          "#cad4e2",
+          "#eff2f5"
+        ]
+      },
+      "postmark-red": {
+        "role": "secondary",
+        "displayName": "Postmark Red",
+        "canonical": "#d7362b",
+        "tonalRamp": [
+          "#381714",
+          "#61221e",
+          "#8e2b25",
+          "#c73228",
+          "#d8625a",
+          "#df9691",
+          "#eac5c3",
+          "#f7eeed"
+        ]
+      },
+      "postmark-red-deep": {
+        "role": "secondary",
+        "displayName": "Postmark Red Deep",
+        "canonical": "#8f1d15",
+        "tonalRamp": [
+          "#3a1513",
+          "#65201b",
+          "#932720",
+          "#cf2c21",
+          "#de5d54",
+          "#e2938d",
+          "#ebc4c1",
+          "#f8eded"
+        ]
+      },
+      "security-lining": {
+        "role": "tertiary",
+        "displayName": "Security Lining",
+        "canonical": "#2c4b8c",
+        "tonalRamp": [
+          "#192134",
+          "#26375a",
+          "#314b82",
+          "#3b62b5",
+          "#6988c9",
+          "#9aadd5",
+          "#c7d1e5",
+          "#eef1f6"
+        ]
+      },
+      "glassine": {
+        "role": "tertiary",
+        "displayName": "Glassine",
+        "canonical": "#dbe5ea",
+        "tonalRamp": [
+          "#1f292d",
+          "#33444d",
+          "#45606e",
+          "#598297",
+          "#81a1b1",
+          "#a9bdc7",
+          "#cfd9de",
+          "#f0f3f4"
+        ]
+      },
+      "letter-paper": {
+        "role": "neutral",
+        "displayName": "Letter Paper",
+        "canonical": "#f7f7f3",
+        "tonalRamp": [
+          "#2b2b21",
+          "#4a4a36",
+          "#69694a",
+          "#8f8f61",
+          "#acac86",
+          "#c3c3ac",
+          "#dcdcd1",
+          "#f4f4f1"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "slate-soft": {
+        "role": "neutral",
+        "displayName": "Slate Soft",
+        "canonical": "#46536a",
+        "tonalRamp": [
+          "#21252c",
+          "#363d4a",
+          "#495569",
+          "#607190",
+          "#8694ac",
+          "#acb4c3",
+          "#d0d5dc",
+          "#f1f2f4"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcdcd3",
+        "tonalRamp": [
+          "#292923",
+          "#45453a",
+          "#626250",
+          "#85856b",
+          "#a4a48e",
+          "#bebeb1",
+          "#d9d9d3",
+          "#f3f3f1"
+        ]
+      },
+      "yellow-ink": {
+        "role": "neutral",
+        "displayName": "Yellow Ink",
+        "canonical": "#3a2c00",
+        "tonalRamp": [
+          "#40340c",
+          "#71590e",
+          "#a6810c",
+          "#ecb403",
+          "#f6c93c",
+          "#f1d57e",
+          "#f3e5ba",
+          "#faf6eb"
+        ]
+      },
+      "lining-text": {
+        "role": "neutral",
+        "displayName": "Lining Text",
+        "canonical": "#d6def0",
+        "tonalRamp": [
+          "#1a2232",
+          "#293757",
+          "#354b7d",
+          "#4263ae",
+          "#6e88c4",
+          "#9dadd2",
+          "#c9d1e3",
+          "#eff1f6"
+        ]
+      },
+      "footer-muted": {
+        "role": "neutral",
+        "displayName": "Footer Muted",
+        "canonical": "#93a0b8",
+        "tonalRamp": [
+          "#21252c",
+          "#363d4a",
+          "#495569",
+          "#607190",
+          "#8693ac",
+          "#acb4c3",
+          "#d0d4dc",
+          "#f1f2f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline printed on the envelope; closing band uses clamp(44px,6vw,84px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles, ledger and card headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Paragraph under a section heading, slate soft, max 38em."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; 16px under 760px."
+      },
+      "label": {
+        "displayName": "Postal Mono",
+        "purpose": "Postal print only: registered label, tracking head, EXAMPLE tag, nav return-address, account chips, filenames. Non-postal small text is Geist 13-14px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "envelope",
+        "value": "0 1px 0 rgba(255,255,255,.5) inset,0 -2px 0 rgba(0,0,0,.05) inset,0 30px 60px -30px rgba(80,55,0,.45),0 8px 18px -10px rgba(80,55,0,.25)",
+        "purpose": "Hero envelope: embossed sheet with a warm long shadow."
+      },
+      {
+        "name": "label-on-envelope",
+        "value": "0 1px 0 rgba(0,0,0,.04),0 14px 30px -14px rgba(60,40,0,.45)",
+        "purpose": "Registered label at rest."
+      },
+      {
+        "name": "label-on-envelope-hover",
+        "value": "0 1px 0 rgba(0,0,0,.04),0 22px 40px -16px rgba(60,40,0,.5)",
+        "purpose": "Registered label lifted on hover."
+      },
+      {
+        "name": "card-on-lining",
+        "value": "0 30px 60px -30px rgba(0,10,40,.7)",
+        "purpose": "White card placed on the blue lining band."
+      },
+      {
+        "name": "card-on-paper",
+        "value": "0 24px 50px -30px rgba(14,26,43,.35)",
+        "purpose": "White card placed on letter paper."
+      },
+      {
+        "name": "stamp",
+        "value": "drop-shadow(0 2px 2px rgba(60,40,0,.28))",
+        "purpose": "Perforated stamp (filter, not box-shadow)."
+      },
+      {
+        "name": "window-film",
+        "value": "inset 0 0 0 1px rgba(110,78,0,.45),inset 0 3px 5px -1px rgba(90,60,0,.4),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 20px 8px rgba(214,226,232,.9)",
+        "purpose": "Frosted glassine edge of the window aperture (12px 4px glow under 760px)."
+      },
+      {
+        "name": "step-node-halo",
+        "value": "0 0 0 6px #ffffff,inset 0 0 0 2px #0e1a2b",
+        "purpose": "Step node cut out of the dashed route."
+      }
+    ],
+    "textures": [
+      {
+        "name": "ink-mask",
+        "value": "SVG feTurbulence fractalNoise baseFrequency .75, 3 octaves, seed 4, alpha matrix -2.1 1.75; 240px tile as mask-image",
+        "purpose": "Makes stamps, postmarks and seals read as hand-inked (with mix-blend-mode: multiply)."
+      },
+      {
+        "name": "grain",
+        "value": "SVG fractalNoise baseFrequency 1.15, 2 octaves, seed 9, brown tint; 220px tile at 55% opacity",
+        "purpose": "Paper fibre on the yellow envelope."
+      },
+      {
+        "name": "matte",
+        "value": "SVG fractalNoise baseFrequency .9, 2 octaves, seed 2, glassine tint; 200px tile",
+        "purpose": "Frost of the glassine window film."
+      },
+      {
+        "name": "tint",
+        "value": "SVG text tile 150x22, Menlo 7px bold, 'CLOCHE · READ ONLY ·' offset rows, white at 8% opacity, rotated -8deg",
+        "purpose": "Security-tint lining pattern on the privacy band."
+      },
+      {
+        "name": "fold-lines",
+        "value": "1px diagonal linear-gradients in rgba(120,80,0,.10-.20)",
+        "purpose": "Envelope flap folds: hero back-flap crossing; closing back top flap from the top corners to the seal at 128px, bottom flap rising from the bottom corners."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "The only easing: expo-out settle for stamps, labels, icons."
+      },
+      {
+        "name": "hover-quick",
+        "value": ".2s",
+        "purpose": "Button lift and fill changes."
+      },
+      {
+        "name": "settle",
+        "value": ".35s",
+        "purpose": "Registered label straighten-and-lift; arrow nudge."
+      },
+      {
+        "name": "stamp-land",
+        "value": "stampIn .5s: scale 1.7 to 1, rotate -9deg to -7deg, blur 2px to 0",
+        "purpose": "Return-to-sender stamp; reduced motion shows end state instantly."
+      },
+      {
+        "name": "fade-behind",
+        "value": ".45s opacity to .06 + blur 1.4px",
+        "purpose": "Letter content recedes under the stamp so it reads alone."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1060px"
+      },
+      {
+        "name": "compact",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Navy pill for Download and other primary actions.",
+      "html": "<a class=\"ds-btn ds-btn-ink\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Download for Mac</a>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s} .ds-btn:hover{transform:translateY(-1px)} .ds-btn:focus-visible{outline:3px solid var(--lining);outline-offset:3px} .ds-btn-ink{background:var(--ink);color:#fff} .ds-btn-ink:hover{background:#1c2c45}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary pill with a 1.5px inset navy ring.",
+      "html": "<a class=\"ds-btn ds-btn-line\" href=\"#\">View on GitHub</a>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s} .ds-btn:hover{transform:translateY(-1px)} .ds-btn:focus-visible{outline:3px solid var(--lining);outline-offset:3px} .ds-btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)} .ds-btn-line:hover{background:rgba(14,26,43,.06)}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Paper pill with hairline ring, used inside content surfaces.",
+      "html": "<button class=\"ds-try\" type=\"button\">Ask it to reply</button>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-try{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);font:600 14px Geist,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--hair);transition:box-shadow .2s,background .2s} .ds-try:hover{box-shadow:inset 0 0 0 1.5px var(--ink)} .ds-try:focus-visible{outline:3px solid var(--lining);outline-offset:3px}"
+    },
+    {
+      "name": "Registered Label",
+      "kind": "custom",
+      "refersTo": "registered-label",
+      "description": "Signature primary action: a registered-mail sticker tilted on the envelope.",
+      "html": "<div class=\"ds-env\"><a class=\"ds-label\" href=\"#\"><span class=\"ds-r\" aria-hidden=\"true\">R</span><span class=\"ds-lb\"><span class=\"ds-lt\"><span>REGISTERED · FREE</span><span>v0.1.0</span></span><span class=\"ds-lm\">Download for Mac<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" aria-hidden=\"true\"><path d=\"M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-bar\" aria-hidden=\"true\"></span><span class=\"ds-lf\">cloche.mcpb · double-click to install</span></span></a></div>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-env{background:var(--yellow);padding:32px;border-radius:22px} .ds-label{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--sheet);border-radius:8px;text-decoration:none;color:var(--ink);width:min(100%,440px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 30px -14px rgba(60,40,0,.45);transform:rotate(-1.2deg);transition:transform .35s var(--ease),box-shadow .35s var(--ease)} .ds-label:hover{transform:rotate(0) translateY(-3px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 40px -16px rgba(60,40,0,.5)} .ds-label:focus-visible{outline:3px solid var(--lining);outline-offset:5px} .ds-r{display:grid;place-items:center;width:64px;background:var(--red);color:#fff;font:800 34px Geist,sans-serif;border-radius:8px 0 0 8px} .ds-lb{padding:14px 18px 14px 16px;display:grid;gap:6px} .ds-lt{display:flex;justify-content:space-between;gap:10px;font:600 12.5px var(--mono);letter-spacing:.09em;color:var(--soft)} .ds-lm{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 24px/1.1 Geist,sans-serif;letter-spacing:-.03em} .ds-lm svg{flex:none;padding:6px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .35s var(--ease)} .ds-label:hover .ds-lm svg{transform:translateY(2px)} .ds-bar{height:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 9px,var(--ink) 9px 13px,transparent 13px 15px)} .ds-lf{font:500 12.5px var(--mono);color:var(--soft);letter-spacing:.02em}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Sticky return-address nav: mark, name, mono From/To lines, links, compact Download.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><svg viewBox=\"0 0 64 64\" width=\"34\" height=\"34\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"15\" fill=\"#ffc627\"/><rect x=\"10\" y=\"17\" width=\"44\" height=\"31\" rx=\"3.5\" fill=\"#fff\"/><path d=\"M21 41v-6a11 11 0 0 1 22 0v6z\" fill=\"#dbe5ea\" stroke=\"#0e1a2b\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"21.6\" r=\"2.3\" fill=\"#0e1a2b\"/><path d=\"M25 38h14M25 34.5h10\" stroke=\"#0e1a2b\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"47\" cy=\"23.5\" r=\"3\" fill=\"#d7362b\"/></svg><span><b>Cloche</b><small>From: your mailboxes<br>To: Claude, read only</small></span></a><nav class=\"ds-links\"><a href=\"#\">How it works</a><a href=\"#\">Privacy</a><a href=\"#\">FAQ</a></nav><a class=\"ds-cta\" href=\"#\">Download</a></header>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-nav{display:flex;align-items:center;gap:28px;height:70px;padding:0 24px;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);color:var(--ink);font-family:Geist,system-ui,sans-serif} .ds-logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;line-height:1.05} .ds-logo b{display:block;font-size:20px;font-weight:700;letter-spacing:-.03em} .ds-logo small{display:block;font:500 11.5px/1.35 var(--mono);color:var(--soft);letter-spacing:.02em} .ds-links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500} .ds-links a{text-decoration:none;color:var(--soft)} .ds-links a:hover{color:var(--ink)} .ds-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font:600 15px Geist,sans-serif;text-decoration:none} .ds-cta:hover{background:#1c2c45} .ds-nav a:focus-visible{outline:3px solid var(--lining);outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "account-chip",
+      "description": "Account chip, provider pill and postal chip.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-acct\">Gmail</span><span class=\"ds-prov\">Infomaniak</span><a class=\"ds-post\" href=\"#\">Google</a></div>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .ds-acct{font:600 11px var(--mono);letter-spacing:.03em;border-radius:6px;padding:3px 7px;background:#e7eefc;color:#22408f} .ds-prov{font:500 14px Geist,sans-serif;border:1px solid var(--hair);border-radius:99px;padding:4px 11px;color:var(--ink);background:var(--sheet)} .ds-post{font:500 13.5px Geist,sans-serif;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:6px;padding:3px 8px} .ds-post:hover{background:var(--yellow)} .ds-post:focus-visible{outline:3px solid var(--lining);outline-offset:3px}"
+    },
+    {
+      "name": "Tracking Step",
+      "kind": "card",
+      "refersTo": "tracking-slip",
+      "description": "Tracking slip with mono header and yellow step nodes on a dashed route.",
+      "html": "<div class=\"ds-track\"><div class=\"ds-th\"><span>Shipment <b>CLOCHE · Mac</b></span><span>Status <b>ready to install</b></span></div><div class=\"ds-steps\"><div class=\"ds-step\"><span class=\"ds-node\">1</span><h3>Make an app password</h3><p>A special code from your provider.</p></div><div class=\"ds-step\"><span class=\"ds-node ds-last\">2</span><h3>Double-click it</h3><p>Claude Desktop offers to install.</p></div></div></div>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-track{background:var(--sheet);border:1px solid var(--hair);border-radius:20px;overflow:hidden;color:var(--ink);font-family:Geist,system-ui,sans-serif} .ds-th{display:flex;justify-content:space-between;gap:20px;padding:18px 26px;border-bottom:1px solid var(--hair);font:500 12.5px var(--mono);color:var(--soft);letter-spacing:.03em} .ds-th b{color:var(--ink);font-weight:600} .ds-steps{display:grid;grid-template-columns:1fr 1fr;position:relative} .ds-steps::before{content:'';position:absolute;left:44px;right:calc(50% - 44px);top:47px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 17px)} .ds-step{position:relative;padding:30px 26px 32px;display:grid;gap:10px} .ds-step h3{margin:0;font-size:21px;font-weight:650;letter-spacing:-.02em;line-height:1.2} .ds-step p{margin:0;color:var(--soft);font-size:15.5px} .ds-node{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--ink);font:700 16px Geist,sans-serif;box-shadow:0 0 0 6px var(--sheet),inset 0 0 0 2px var(--ink)} .ds-last{background:var(--ink);color:#fff}"
+    },
+    {
+      "name": "Ledger Card (Returned)",
+      "kind": "card",
+      "refersTo": "ledger-card-out",
+      "description": "Yellow card listing refused actions, struck through in postmark red.",
+      "html": "<div class=\"ds-out\"><h3>Returned to sender</h3><ul><li><span>Send or reply</span><small>tool not loaded</small></li><li><span>Delete</span><small>tool not loaded</small></li></ul></div>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-out{background:var(--yellow);border-radius:22px;padding:32px;color:var(--ink);font-family:Geist,system-ui,sans-serif} .ds-out h3{margin:0;font-size:24px;font-weight:650;letter-spacing:-.02em} .ds-out ul{list-style:none;margin:22px 0 0;padding:0} .ds-out li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid rgba(58,44,0,.18);font-size:17px;font-weight:500} .ds-out li span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px} .ds-out li small{font-size:14px;color:var(--yellow-ink)}"
+    },
+    {
+      "name": "Disclosure",
+      "kind": "custom",
+      "description": "FAQ row under a navy rule; plus rotates 45deg when open.",
+      "html": "<div class=\"ds-qa\"><details><summary>Is it really free?<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></summary><p>Yes. Open source under the MIT license.</p></details></div>",
+      "css": ":host,:root{--paper:#f7f7f3;--sheet:#ffffff;--ink:#0e1a2b;--soft:#46536a;--hair:#dcdcd3;--yellow:#ffc627;--yellow-ink:#3a2c00;--red:#d7362b;--glass:#dbe5ea;--lining:#2c4b8c;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-qa{border-top:2px solid var(--ink);color:var(--ink);font-family:Geist,system-ui,sans-serif} .ds-qa details{border-bottom:1px solid var(--hair)} .ds-qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-size:18px;font-weight:600;letter-spacing:-.01em} .ds-qa summary::-webkit-details-marker{display:none} .ds-qa summary:hover{color:var(--lining)} .ds-qa summary:focus-visible{outline:3px solid var(--lining);outline-offset:3px} .ds-qa svg{flex:none;transition:transform .3s var(--ease)} .ds-qa details[open] svg{transform:rotate(45deg)} .ds-qa p{margin:0;padding:0 2px 22px;color:var(--soft)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Window Envelope",
+    "overview": "Cloche is dressed as postal stationery. The page is letter paper; its big moments are envelopes in letterbox yellow; what Claude can see is shown through a glassine window, cropped and slightly frosted; what Claude cannot do comes back stamped in postmark red. Every device on the page is borrowed from the physical vocabulary of mail: perforated stamps, cancellation waves, postmark rings, a registered-mail label with a barcode, a tracking slip, the security-tint lining printed inside envelopes, the fold lines of an envelope back. The metaphor is load-bearing, not decorative: it is how the product's one promise (read, never send) is made visible.\n\nThe surface is calm and confident rather than playful. Navy ink carries almost all text; yellow is a field, not a highlight; red is reserved for refusal and cancellation marks. Type is a single sans family (Geist) set tight and heavy for headings, with Geist Mono doing the work of printed postal small print: labels, tracking fields, file names, version numbers. Density is generous: wide section rhythm, few elements per band, one idea per section.\n\nDepth comes from paper physics: things that are laid on top of the envelope (the label, the stamp, the route card) cast soft warm shadows; the envelope itself carries inset highlights like a slightly embossed sheet. Nothing glows, nothing floats on blur except the sticky nav.",
+    "keyCharacteristics": [
+      "Letterbox-yellow envelope fields on letter-paper ground, navy ink for text.",
+      "Postal devices (stamp, postmark, label, barcode, tracking slip, lining tint) as real UI, each with a job.",
+      "Postmark red only for refusal, cancellation and the registered \"R\".",
+      "Geist for voice, Geist Mono for postal small print.",
+      "Hand-inked marks: stamps and postmarks are masked with an ink-noise texture and multiplied onto the paper.",
+      "One authored motion: a stamp landing."
+    ],
+    "rules": [
+      {
+        "name": "The Red Means No Rule",
+        "body": "Postmark red appears only on things that cancel, refuse, seal or register. It is never a link colour, never a button fill, never a success state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Paper Rule",
+        "body": "Text on yellow is navy ink (primary) or yellow ink (secondary). White text belongs only on navy or on the lining blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Paperwork Rule",
+        "body": "Geist Mono is used only where a real postal form or machine would print: labels, tracking fields, file names, versions, the ring text on postmarks. It never sets a sentence of persuasion, a reason, a link list or a tagline; those are Geist.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Shadow Rule",
+        "body": "A shadow is always tinted with the colour of the surface it falls on, and always falls downward with a negative spread. No neutral grey drop shadows, no hard offsets.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use letterbox yellow as a whole surface (an envelope, a card, a band), with navy ink or yellow ink text on it.",
+      "**Do** reserve postmark red for refusal, cancellation, sealing and the registered \"R\".",
+      "**Do** give every postal device a job: a label is a link, a tracking slip is the steps, a postmark carries the promise.",
+      "**Do** apply the ink-noise mask and multiply blending to stamps, postmarks and seals so they read as inked, not printed.",
+      "**Do** tilt placed objects a few degrees and tint their shadows toward the surface below.",
+      "**Do** set postal small print (fields, versions, filenames) in Geist Mono with tabular figures.",
+      "**Do** keep motion to stamps landing and objects settling, on cubic-bezier(.16,1,.3,1); under reduced motion, show the end state at once."
+    ],
+    "donts": [
+      "**Don't** set white text on yellow or use yellow as a text colour on paper.",
+      "**Don't** use red for links, buttons or success states.",
+      "**Don't** use neutral grey drop shadows or hard offset shadows; shadows are soft, downward and surface-tinted.",
+      "**Don't** use a post horn or the word \"Post\" as a device, and don't reduce the palette to black on yellow.",
+      "**Don't** set persuasive sentences in Geist Mono.",
+      "**Don't** introduce a second display family; Geist carries every heading."
+    ]
+  }
+}

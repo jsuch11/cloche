@@ -1,0 +1,259 @@
+{
+  "manifest_version": "0.3",
+  "name": "cloche",
+  "display_name": "Cloche",
+  "version": "0.1.0",
+  "description": "Your inbox, under glass. Let Claude search and read all your mailboxes (Gmail, Infomaniak, iCloud…). It can't send, reply, move or delete.",
+  "long_description": "Connects up to 5 mailboxes to Claude Desktop, **read-only**.\n\n- Claude can search, read messages and threads, and open attachments (up to 5 MB).\n- Claude **can't** send, reply, forward, move, flag or delete: those tools are never loaded.\n- App passwords are kept in your Mac's Keychain by Claude Desktop, never written to a file.\n- Each address's server is found automatically (Gmail and Google Workspace, Infomaniak, iCloud, Yahoo, Fastmail, GMX, Zoho, Swisscom, Hostpoint, OVH), including custom domains.\n\nNot supported: Outlook, Hotmail and Microsoft 365 (Microsoft no longer accepts app passwords), Proton Mail.\n\nBuilt on email-mcp 0.6.0 by codefuturist (LGPL-3.0), bundled unmodified. https://usecloche.app",
+  "author": {
+    "name": "Jeremy",
+    "url": "https://github.com/jsuch11"
+  },
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "mail",
+    "gmail",
+    "infomaniak",
+    "icloud",
+    "imap",
+    "read-only"
+  ],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/start.sh",
+    "mcp_config": {
+      "command": "/bin/bash",
+      "args": [
+        "${__dirname}/server/start.sh"
+      ],
+      "env": {
+        "RM_HOME": "${HOME}",
+        "ACCOUNT_1_EMAIL": "${user_config.account_1_email}",
+        "ACCOUNT_1_PASSWORD": "${user_config.account_1_password}",
+        "ACCOUNT_2_EMAIL": "${user_config.account_2_email}",
+        "ACCOUNT_2_PASSWORD": "${user_config.account_2_password}",
+        "ACCOUNT_3_EMAIL": "${user_config.account_3_email}",
+        "ACCOUNT_3_PASSWORD": "${user_config.account_3_password}",
+        "ACCOUNT_4_EMAIL": "${user_config.account_4_email}",
+        "ACCOUNT_4_PASSWORD": "${user_config.account_4_password}",
+        "ACCOUNT_5_EMAIL": "${user_config.account_5_email}",
+        "ACCOUNT_5_PASSWORD": "${user_config.account_5_password}",
+        "MAIL_SERVER_OVERRIDES": "${user_config.mail_server_overrides}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "add_to_calendar",
+      "description": "Add an email event to the local calendar (macOS Calendar.app / Linux via xdg-open)."
+    },
+    {
+      "name": "analyze_email_for_scheduling",
+      "description": "Analyze an email to detect calendar events and/or reminder-worthy content."
+    },
+    {
+      "name": "check_calendar_permissions",
+      "description": "Check whether the local calendar is accessible."
+    },
+    {
+      "name": "check_clipboard_setup",
+      "description": "Diagnose the clipboard integration used for caught verification codes: platform tools, concealed-write support, current [settings.verification] values, and the watcher prerequisite."
+    },
+    {
+      "name": "check_health",
+      "description": "Check connection health, quota, and capabilities for email accounts, plus local cache size, coverage and hit ratio."
+    },
+    {
+      "name": "check_notification_setup",
+      "description": "Diagnose desktop notification support on this platform."
+    },
+    {
+      "name": "configure_alerts",
+      "description": "Update alert/notification settings at runtime."
+    },
+    {
+      "name": "configure_verification",
+      "description": "Update [settings.verification] at runtime — changes take effect immediately, including starting/stopping the ambient catcher via `enabled`."
+    },
+    {
+      "name": "create_reminder",
+      "description": "Create a reminder in macOS Reminders.app from an email."
+    },
+    {
+      "name": "download_attachment",
+      "description": "Download an email attachment by filename or part id."
+    },
+    {
+      "name": "extract_calendar",
+      "description": "Extract calendar events (ICS/iCalendar) from an email."
+    },
+    {
+      "name": "extract_contacts",
+      "description": "Extract unique contacts from recent email headers."
+    },
+    {
+      "name": "find_email_folder",
+      "description": "Find which real mailbox folder(s) an email belongs to."
+    },
+    {
+      "name": "get_email",
+      "description": "Get the full content of a specific email by ID."
+    },
+    {
+      "name": "get_email_stats",
+      "description": "Get email statistics and analytics for a mailbox."
+    },
+    {
+      "name": "get_email_status",
+      "description": "Get the current read/flag/label state of an email without fetching its body."
+    },
+    {
+      "name": "get_emails",
+      "description": "Fetch the full content of multiple emails in a single call (max 20)."
+    },
+    {
+      "name": "get_hooks_config",
+      "description": "Get the current AI hooks configuration including preset, rules, and custom instructions."
+    },
+    {
+      "name": "get_thread",
+      "description": "Reconstruct a full email conversation thread by following References and In-Reply-To headers."
+    },
+    {
+      "name": "get_verification_code",
+      "description": "Find the newest verification code (OTP/2FA) or sign-in magic link in recent mail, using false-positive-resistant scoring (EN/DE)."
+    },
+    {
+      "name": "get_watcher_status",
+      "description": "Get the status of IMAP IDLE watcher connections and recent activity."
+    },
+    {
+      "name": "list_accounts",
+      "description": "List all configured email accounts."
+    },
+    {
+      "name": "list_calendars",
+      "description": "List all available local calendars (macOS Calendar.app / Linux default)."
+    },
+    {
+      "name": "list_emails",
+      "description": "List emails in a mailbox with optional filters."
+    },
+    {
+      "name": "list_events",
+      "description": "List local calendar events with optional filters."
+    },
+    {
+      "name": "list_mailboxes",
+      "description": "List all mailbox folders for an account with unread counts and special-use flags."
+    },
+    {
+      "name": "list_presets",
+      "description": "List all available AI triage presets with their descriptions and suggested labels."
+    },
+    {
+      "name": "list_reminders",
+      "description": "List reminders from macOS Reminders.app with optional filters."
+    },
+    {
+      "name": "list_templates",
+      "description": "List all available email templates."
+    },
+    {
+      "name": "search_emails",
+      "description": "Search emails by keyword across subject, sender, and body — and, where the local mirror is enabled, attachment filenames (searching \"report\" finds an email carrying Q3-report.pdf)."
+    },
+    {
+      "name": "test_notification",
+      "description": "Send a test desktop notification to verify that OS permissions are correctly configured."
+    }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin"
+    ]
+  },
+  "user_config": {
+    "account_1_email": {
+      "type": "string",
+      "title": "Account 1: email address",
+      "description": "Your address, e.g. name@gmail.com or you@your-domain.com. The server (Gmail, Infomaniak, iCloud…) is found automatically.",
+      "required": true
+    },
+    "account_1_password": {
+      "type": "string",
+      "title": "Account 1: app password",
+      "description": "Not your usual password: an app password created at your provider (see usecloche.app). Kept in your Mac's Keychain.",
+      "sensitive": true,
+      "required": true
+    },
+    "account_2_email": {
+      "type": "string",
+      "title": "Account 2: email address (optional)",
+      "description": "Leave empty if you don't have another account.",
+      "required": false
+    },
+    "account_2_password": {
+      "type": "string",
+      "title": "Account 2: app password",
+      "description": "App password for account 2.",
+      "sensitive": true,
+      "required": false
+    },
+    "account_3_email": {
+      "type": "string",
+      "title": "Account 3: email address (optional)",
+      "description": "Leave empty if you don't have another account.",
+      "required": false
+    },
+    "account_3_password": {
+      "type": "string",
+      "title": "Account 3: app password",
+      "description": "App password for account 3.",
+      "sensitive": true,
+      "required": false
+    },
+    "account_4_email": {
+      "type": "string",
+      "title": "Account 4: email address (optional)",
+      "description": "Leave empty if you don't have another account.",
+      "required": false
+    },
+    "account_4_password": {
+      "type": "string",
+      "title": "Account 4: app password",
+      "description": "App password for account 4.",
+      "sensitive": true,
+      "required": false
+    },
+    "account_5_email": {
+      "type": "string",
+      "title": "Account 5: email address (optional)",
+      "description": "Leave empty if you don't have another account.",
+      "required": false
+    },
+    "account_5_password": {
+      "type": "string",
+      "title": "Account 5: app password",
+      "description": "App password for account 5.",
+      "sensitive": true,
+      "required": false
+    },
+    "mail_server_overrides": {
+      "type": "string",
+      "title": "Advanced: custom servers (optional)",
+      "description": "Only if an account isn't recognised. Format: domain=imap-server, e.g. mydomain.com=imap.mydomain.com. Separate several with commas.",
+      "required": false
+    }
+  },
+  "homepage": "https://usecloche.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jsuch11/cloche.git"
+  },
+  "support": "https://github.com/jsuch11/cloche/issues",
+  "documentation": "https://github.com/jsuch11/cloche#readme",
+  "icon": "icon.png"
+}

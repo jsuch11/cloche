@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Cloche is a free, open-source Claude Desktop extension for Mac that lets Claude search and read all your mailboxes (Gmail, Infomaniak, iCloud and more) in strict read-only mode. It can't send, reply, move or delete.">
+<meta name="theme-color" content="#ffc627">
+<meta property="og:title" content="Cloche: your inbox, under glass">
+<meta property="og:description" content="Let Claude read every mailbox you own. It can't send, reply, move or delete. Free and open source, for Mac.">
+<meta property="og:image" content="https://usecloche.app/icon.png">
+<meta property="og:url" content="https://usecloche.app/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://usecloche.app/">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script defer data-website-id="dfid_AOhH1s3A1ulXo1EHSyVFe" data-domain="usecloche.app" src="https://datafa.st/js/script.js"></script>
+</head>
+<body>
+<title>Cloche: your inbox, under glass</title>
+<style>
+@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/geist-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/geist-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/geist-mono-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/geist-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --paper:#f7f7f3;      /* letter paper */
+  --sheet:#ffffff;
+  --ink:#0e1a2b;        /* the maker's navy ink */
+  --soft:#46536a;
+  --hair:#dcdcd3;
+  --yellow:#ffc627;     /* letterbox yellow, the envelope */
+  --yellow-ink:#3a2c00; /* secondary text on yellow, tinted from the hue */
+  --red:#d7362b;        /* postmark red */
+  --glass:#dbe5ea;      /* glassine window */
+  --lining:#2c4b8c;     /* security tint inside envelopes */
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ink-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.1 1.75'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .29 0 0 0 0 0 0 0 0 1.1 -.48'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+  --matte:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='2'/><feColorMatrix values='0 0 0 0 .62 0 0 0 0 .7 0 0 0 0 .75 0 0 0 .55 -.2'/></filter><rect width='100%25' height='100%25' filter='url(%23m)'/></svg>");
+  --tint:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='22'><g font-family='Menlo,monospace' font-size='7' font-weight='700' fill='white' letter-spacing='1.4'><text x='0' y='8'>CLOCHE · READ ONLY ·</text><text x='-75' y='19'>CLOCHE · READ ONLY · CLOCHE · READ ONLY ·</text></g></svg>");
+}
+.inked{-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask);-webkit-mask-size:240px 240px;mask-size:240px 240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--yellow);color:var(--ink)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--lining);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,60px)}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
+p{margin:0;text-wrap:pretty}
+.gut{padding-inline:max(4vw,18px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sec{padding-block:clamp(80px,10vw,136px)}
+.lead{font-size:19px;color:var(--soft);max-width:38em;margin-top:18px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Geist,sans-serif;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:#1c2c45}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:rgba(14,26,43,.06)}
+
+/* nav: the return-address block */
+header.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.navIn{display:flex;align-items:center;gap:28px;height:70px;max-width:1340px;margin-inline:auto}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;line-height:1.05}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{display:block;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.logo small{display:block;font:500 11.5px/1.35 var(--mono);color:var(--soft);letter-spacing:.02em}
+.navLinks{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.navLinks a{text-decoration:none;color:var(--soft)}
+.navLinks a:hover{color:var(--ink)}
+.navCta{min-height:42px;padding:0 18px;font-size:15px}
+
+/* ================= HERO: one window envelope ================= */
+.hero{padding-top:8px}
+.envelope{position:relative;max-width:1340px;margin-inline:auto;background:var(--yellow);border-radius:22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -2px 0 rgba(0,0,0,.05) inset,0 30px 60px -30px rgba(80,55,0,.45),0 8px 18px -10px rgba(80,55,0,.25);
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:1fr auto;gap:0 clamp(24px,4vw,64px);
+  padding:clamp(28px,3.6vw,52px);min-height:min(78vh,760px);overflow:hidden;isolation:isolate}
+/* paper fibre + faint fold lines of the back flap showing through */
+.envelope::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:
+   var(--grain),
+   linear-gradient(152deg,transparent 49.6%,rgba(120,80,0,.10) 50%,transparent 50.4%),
+   linear-gradient(28deg,transparent 49.6%,rgba(120,80,0,.10) 50%,transparent 50.4%),
+   radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.35),transparent 55%);}
+.heroCopy{grid-column:1;grid-row:1;align-self:center;padding-block:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(52px,7vw,96px);letter-spacing:-.04em;line-height:.95;max-width:7.2em}
+.hero h1 em{font-style:normal;display:inline-block;position:relative}
+.heroCopy p{font-size:clamp(18px,1.55vw,21px);color:var(--yellow-ink);max-width:25em;margin-top:26px}
+.heroCopy p strong{color:var(--ink);font-weight:600}
+
+/* stamp corner */
+.stamp{position:absolute;top:clamp(22px,3vw,40px);right:clamp(22px,3vw,40px);width:86px;height:104px;z-index:3;transform:rotate(3deg);filter:drop-shadow(0 2px 2px rgba(60,40,0,.28))}
+
+/* the window: an aperture die-cut in the envelope, the letter cropped behind matte glassine */
+.window{grid-column:2;grid-row:1 / span 2;align-self:center;position:relative;margin-top:clamp(64px,6vw,84px)}
+.aperture{position:relative;overflow:hidden;border-radius:12px;background:var(--sheet)}
+.film{position:absolute;inset:0;z-index:6;border-radius:inherit;pointer-events:none;
+  background:var(--matte),linear-gradient(rgba(219,229,234,.13),rgba(219,229,234,.13));
+  box-shadow:inset 0 0 0 1px rgba(110,78,0,.45),inset 0 3px 5px -1px rgba(90,60,0,.4),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 20px 8px rgba(214,226,232,.9)}
+.letter{position:relative;margin:-22px;background:var(--sheet);padding:52px 54px 48px;font-size:15px;line-height:1.5;display:grid;gap:14px}
+.exTag{position:absolute;top:36px;right:44px;font:600 12.5px var(--mono);letter-spacing:.08em;color:var(--soft);background:var(--paper);border-radius:99px;padding:2px 9px}
+.msg{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.who{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 12px Geist,sans-serif}
+.who.you{background:var(--ink);color:#fff}
+.who.ai{background:var(--yellow);color:var(--ink)}
+.who svg{width:16px;height:16px}
+.msg b{display:block;font-size:12.5px;color:var(--soft);font-weight:600;margin-bottom:2px}
+.ask{font-size:16px;font-weight:500}
+.results{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+.results li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-top:1px solid var(--hair)}
+.results li:first-child{border-top:0}
+.acct{font:600 11px var(--mono);letter-spacing:.03em;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.acct.g{background:#e7eefc;color:#22408f}
+.acct.i{background:#e5f4ee;color:#155b43}
+.acct.c{background:#efe9fb;color:#4b2f8f}
+.subj{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subj small{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+.subj small span + span::before{content:" · "}
+.att{display:flex;align-items:center;gap:5px;font:500 12px var(--mono);color:var(--soft);white-space:nowrap}
+.att svg{width:14px;height:14px}
+.answer{font-size:15px}
+.tryRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--hair)}
+.tryBtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);font:600 14px Geist,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--hair);transition:box-shadow .2s,background .2s}
+.tryBtn:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tryBtn svg{width:16px;height:16px}
+.tryRow small{font-size:13px;color:var(--soft)}
+/* RETURN TO SENDER: the one authored moment */
+.rts{position:absolute;left:50%;top:50%;z-index:4;width:min(88%,380px);pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) rotate(-9deg) scale(1.7);color:var(--red);
+  border:4px solid currentColor;border-radius:10px;padding:12px 16px 12px 62px;background:none;mix-blend-mode:multiply}
+.rts svg{position:absolute;left:14px;top:50%;width:38px;height:38px;transform:translateY(-50%)}
+.rts strong{display:block;font:800 21px/1 Geist,sans-serif;letter-spacing:.06em}
+.rts span{display:block;font:700 14.5px/1.35 Geist,sans-serif;color:#8f1d15;margin-top:7px}
+.letter.returned .rts{animation:stampIn .5s var(--ease) forwards}
+.letter .msg,.letter .tryRow{transition:opacity .45s var(--ease),filter .45s var(--ease)}
+.letter.returned .msg,.letter.returned .tryRow{opacity:.06;filter:blur(1.4px)}
+@keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(1.7);filter:blur(2px)}60%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(.97);filter:blur(0)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1)}}
+
+/* postmark ring over the window edge */
+.postmark{position:absolute;z-index:7;width:176px;height:110px;left:-96px;top:-74px;color:var(--red);opacity:.88;transform:rotate(-12deg);pointer-events:none;mix-blend-mode:multiply}
+
+/* the registered-mail label: primary action */
+.label{grid-column:1;grid-row:3;align-self:end;justify-self:start;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);
+  background:var(--sheet);border-radius:8px;text-decoration:none;color:var(--ink);width:min(100%,440px);
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 30px -14px rgba(60,40,0,.45);transform:rotate(-1.2deg);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.label:hover{transform:rotate(0) translateY(-3px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 40px -16px rgba(60,40,0,.5)}
+.label:focus-visible{outline-offset:5px}
+.labelR{display:grid;place-items:center;width:64px;background:var(--red);color:#fff;font:800 34px Geist,sans-serif;border-radius:8px 0 0 8px}
+.labelBody{padding:14px 18px 14px 16px;display:grid;gap:6px}
+.labelTop{display:flex;justify-content:space-between;gap:10px;font:600 12.5px var(--mono);letter-spacing:.09em;color:var(--soft)}
+.labelMain{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.labelMain svg{width:30px;height:30px;flex:none;padding:6px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .35s var(--ease)}
+.label:hover .labelMain svg{transform:translateY(2px)}
+.barcode{height:26px;background:
+linear-gradient(90deg,var(--ink) 0.0% 1.6%,transparent 1.6% 3.2%,var(--ink) 3.2% 5.6%,transparent 5.6% 6.5%,var(--ink) 6.5% 7.4%,transparent 7.4% 8.3%,var(--ink) 8.3% 9.9%,transparent 9.9% 10.8%,var(--ink) 10.8% 11.7%,transparent 11.7% 13.3%,var(--ink) 13.3% 14.2%,transparent 14.2% 15.1%,var(--ink) 15.1% 17.5%,transparent 17.5% 19.9%,var(--ink) 19.9% 20.8%,transparent 20.8% 22.4%,var(--ink) 22.4% 23.3%,transparent 23.3% 25.7%,var(--ink) 25.7% 26.6%,transparent 26.6% 27.5%,var(--ink) 27.5% 28.4%,transparent 28.4% 29.3%,var(--ink) 29.3% 30.2%,transparent 30.2% 32.6%,var(--ink) 32.6% 33.5%,transparent 33.5% 35.1%,var(--ink) 35.1% 36.0%,transparent 36.0% 37.6%,var(--ink) 37.6% 39.2%,transparent 39.2% 41.6%,var(--ink) 41.6% 42.5%,transparent 42.5% 43.4%,var(--ink) 43.4% 44.3%,transparent 44.3% 45.2%,var(--ink) 45.2% 46.1%,transparent 46.1% 47.7%,var(--ink) 47.7% 48.6%,transparent 48.6% 50.2%,var(--ink) 50.2% 51.8%,transparent 51.8% 52.7%,var(--ink) 52.7% 53.6%,transparent 53.6% 54.5%,var(--ink) 54.5% 55.4%,transparent 55.4% 56.3%,var(--ink) 56.3% 57.2%,transparent 57.2% 58.8%,var(--ink) 58.8% 61.2%,transparent 61.2% 63.6%,var(--ink) 63.6% 65.2%,transparent 65.2% 67.6%,var(--ink) 67.6% 68.5%,transparent 68.5% 70.9%,var(--ink) 70.9% 72.5%,transparent 72.5% 73.4%,var(--ink) 73.4% 74.3%,transparent 74.3% 75.9%,var(--ink) 75.9% 77.5%,transparent 77.5% 79.1%,var(--ink) 79.1% 80.0%,transparent 80.0% 80.9%,var(--ink) 80.9% 81.8%,transparent 81.8% 84.2%,var(--ink) 84.2% 85.8%,transparent 85.8% 88.2%,var(--ink) 88.2% 89.8%,transparent 89.8% 90.7%,var(--ink) 90.7% 91.6%,transparent 91.6% 94.0%,var(--ink) 94.0% 94.9%,transparent 94.9% 95.8%,var(--ink) 95.8% 96.7%,transparent 96.7% 99.1%)}
+.labelFoot{font:500 12.5px var(--mono);color:var(--soft);letter-spacing:.02em}
+.heroAlt{grid-column:1;grid-row:3;align-self:end;justify-self:end;font-size:14px;font-weight:500;color:var(--yellow-ink);padding-bottom:6px;display:none}
+
+.works{max-width:1340px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;font-size:14px;color:var(--soft)}
+.works span{font:500 14px Geist,sans-serif;border:1px solid var(--hair);border-radius:99px;padding:4px 11px;color:var(--ink);background:var(--sheet)}
+.works em{font-style:normal;margin-right:6px}
+
+/* ================= HOW: tracking slip ================= */
+.track{margin-top:56px;background:var(--sheet);border:1px solid var(--hair);border-radius:20px;overflow:hidden}
+.trackHead{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--hair);font:500 12.5px var(--mono);color:var(--soft);letter-spacing:.03em}
+.trackHead b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:44px;right:calc(25% - 44px);top:47px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 17px)}
+.step{position:relative;padding:30px 26px 32px;display:grid;gap:10px;align-content:start}
+.node{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--ink);font:700 16px Geist,sans-serif;box-shadow:0 0 0 6px var(--sheet),inset 0 0 0 2px var(--ink);margin-bottom:4px}
+.step:last-child .node{background:var(--ink);color:#fff}
+.step p{color:var(--soft);font-size:15.5px}
+.step a{font-weight:600}
+.where{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.where a{font:500 13.5px Geist,sans-serif;text-decoration:none;background:var(--paper);border-radius:6px;padding:3px 8px}
+.where a:hover{background:var(--yellow)}
+
+/* ================= LEDGER: through the window / returned ================= */
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:56px;align-items:start}
+.col{border-radius:22px;padding:clamp(24px,3vw,38px);position:relative;overflow:hidden}
+.col.in{background:var(--sheet);border:1px solid var(--hair)}
+.col.out{background:var(--yellow)}
+.col h3{display:flex;align-items:center;gap:10px;font-size:24px}
+.col h3 svg{width:26px;height:26px;flex:none}
+.col ul{list-style:none;margin:22px 0 0;padding:0;display:grid}
+.col li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--hair);font-size:17px;font-weight:500}
+.col.out li{border-top-color:rgba(58,44,0,.18)}
+.col li small{font:500 14px Geist,sans-serif;color:var(--soft);text-align:right}
+.col.out li small{color:var(--yellow-ink)}
+.col.out li span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.col.out .why{margin-top:22px;font-size:15.5px;color:var(--yellow-ink);max-width:27em}
+.col.out .why strong{color:var(--ink)}
+.col.out .mark{position:absolute;right:-48px;bottom:-62px;width:190px;color:var(--red);opacity:.22;transform:rotate(-14deg);pointer-events:none}
+
+/* ================= PRIVACY: envelope lining ================= */
+.lining{max-width:1340px;margin-inline:auto;border-radius:28px;color:#fff;position:relative;overflow:hidden;background:var(--lining)}
+.lining::before{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;
+  background:var(--tint) 0 0/150px 22px repeat;transform:rotate(-8deg) scale(1.3)}
+.lining .in{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.lining .lead{color:#d6def0}
+.route{background:var(--sheet);color:var(--ink);border-radius:18px;padding:26px;display:grid;gap:0;box-shadow:0 30px 60px -30px rgba(0,10,40,.7)}
+.hop{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0}
+.hop .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--paper)}
+.hop .ic svg{width:24px;height:24px}
+.hop b{display:block;font-size:16px}
+.hop span{font-size:14px;color:var(--soft)}
+.wire{margin-left:21px;height:30px;border-left:2px dashed var(--hair);position:relative}
+.wire em{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 14px Geist,sans-serif;font-style:normal;color:var(--soft);white-space:nowrap}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.facts li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;color:#e9eefa;font-size:16px}
+.facts svg{width:22px;height:22px;color:var(--yellow);margin-top:2px}
+
+/* ================= FINE PRINT ================= */
+.fine{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.fineList{display:grid;border-top:2px solid var(--ink)}
+.fineList div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.fineList b{font-weight:600}
+.fineList p{color:var(--soft);font-size:16px}
+
+/* ================= OPEN ================= */
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.gh{background:var(--sheet);border:1px solid var(--hair);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(14,26,43,.35)}
+.ghTop{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--hair);font-size:15px}
+.ghTop svg{width:20px;height:20px}
+.ghTop a{font-weight:600;text-decoration:none}
+.ghTop span{margin-left:auto;font:500 11.5px var(--mono);border:1px solid var(--hair);border-radius:99px;padding:2px 9px;color:var(--soft)}
+.files{font:14px/1 var(--mono)}
+.files div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 20px;border-bottom:1px solid var(--hair)}
+.files div:last-child{border-bottom:0}
+.files i{font-style:normal;color:var(--soft);font-family:Geist,sans-serif;font-size:13px;text-align:right}
+
+/* ================= FAQ ================= */
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);align-items:start}
+.qa{border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;flex:none;transition:transform .3s var(--ease)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 2px 22px;color:var(--soft);max-width:40em}
+summary:hover{color:var(--lining)}
+
+/* ================= CLOSE: back of the envelope ================= */
+.back{max-width:1340px;margin-inline:auto;position:relative;border-radius:28px;background:var(--yellow);overflow:hidden;text-align:center;padding:200px max(4vw,18px) clamp(64px,8vw,100px)}
+.back::before,.back::after{content:"";position:absolute;inset:0;pointer-events:none}
+.back::before{background:linear-gradient(to bottom left,transparent calc(50% - 1px),rgba(120,80,0,.2) 50%,transparent calc(50% + 1px)) left top/50% 128px no-repeat,linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(120,80,0,.2) 50%,transparent calc(50% + 1px)) right top/50% 128px no-repeat}
+.back::after{background:linear-gradient(to top left,transparent calc(50% - 1px),rgba(120,80,0,.12) 50%,transparent calc(50% + 1px)) left bottom/50% 45% no-repeat,linear-gradient(to top right,transparent calc(50% - 1px),rgba(120,80,0,.12) 50%,transparent calc(50% + 1px)) right bottom/50% 45% no-repeat}
+.back > *{position:relative;z-index:1}
+.back .seal{position:absolute;left:50%;top:128px;width:104px;height:104px;margin:-52px 0 0 -52px;color:var(--red);transform:rotate(-10deg);mix-blend-mode:multiply}
+.back h2{font-size:clamp(44px,6vw,84px);letter-spacing:-.04em}
+.back p{font-size:19px;color:var(--yellow-ink);max-width:30em;margin:20px auto 0}
+.backCta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.back small{display:block;margin-top:18px;font:500 14px Geist,sans-serif;color:var(--yellow-ink)}
+.back .btn.line{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+
+footer{background:var(--ink);color:#c9d1e0;margin-top:clamp(56px,7vw,96px)}
+.footIn{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,.6fr));gap:32px;padding-block:64px 40px}
+footer .logo b{color:#fff}
+footer .logo small{color:#93a0b8;font:500 13px Geist,sans-serif;letter-spacing:0}
+footer p{font-size:15px;margin-top:16px;max-width:26em}
+footer h4{margin:0 0 12px;font:600 12px var(--mono);letter-spacing:.08em;color:#93a0b8;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid #22314a;padding-block:22px 30px;font-size:13px;color:#93a0b8;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* ================= responsive ================= */
+@media (max-width:1060px){
+  .envelope{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0}
+  .heroCopy,.window,.label{grid-column:1;grid-row:auto}
+  .heroCopy{padding-block:22px 8px}
+  .window{margin-top:22px}
+  .label{margin-top:24px;order:3}
+  .window{order:4}
+  .heroCopy{order:2}
+  .envelope{display:flex;flex-direction:column}
+  .postmark{left:auto;right:-10px;top:-70px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps::before{display:none}
+  .lining .in,.fine,.open,.faq{grid-template-columns:minmax(0,1fr)}
+  .footIn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .footIn > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .navLinks{display:none}
+  .navCta{margin-left:auto}
+  .envelope{border-radius:18px;padding:22px 18px 22px}
+  .stamp{width:58px;height:70px;top:16px;right:16px}
+  .hero h1{font-size:clamp(46px,13vw,64px);max-width:6.6em}
+  .letter{padding:42px 38px 40px}
+  .film{box-shadow:inset 0 0 0 1px rgba(110,78,0,.45),inset 0 3px 5px -1px rgba(90,60,0,.4),inset 0 0 12px 4px rgba(214,226,232,.9)}
+  .exTag{top:28px;right:30px}
+  .labelMain{font-size:21px}
+  .subj{white-space:normal}
+  .subj small span{display:block}
+  .subj small span + span::before{content:none}
+  .tryBtn{width:100%;justify-content:center}
+  .results li{grid-template-columns:minmax(0,1fr) auto}
+  .results .acct{grid-column:1 / -1;justify-self:start}
+  .postmark{width:120px;height:75px;top:auto;bottom:-34px;right:-12px}
+  .steps,.ledger{grid-template-columns:minmax(0,1fr)}
+  .steps::before{display:none}
+  .step:not(:last-child)::after{content:"";position:absolute;left:43px;top:40px;bottom:-40px;width:2px;background:repeating-linear-gradient(180deg,var(--ink) 0 10px,transparent 10px 17px)}
+  .step{grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding:22px 26px}
+  .step > *{grid-column:2}
+  .step > .node{grid-column:1;grid-row:1 / span 4;align-self:start}
+  .fineList div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .footIn{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .letter.returned .rts{animation:none;opacity:1;transform:translate(-50%,-50%) rotate(-7deg)}
+  .label,.btn,.labelMain svg{transition:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="#ffc627"/>
+      <rect x="10" y="17" width="44" height="31" rx="3.5" fill="#fff"/>
+      <path d="M21 41v-6a11 11 0 0 1 22 0v6z" fill="#dbe5ea" stroke="#0e1a2b" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="21.6" r="2.3" fill="#0e1a2b"/>
+      <path d="M25 38h14M25 34.5h10" stroke="#0e1a2b" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="47" cy="23.5" r="3" fill="#d7362b"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6v1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><path d="M44 21H18l5-6a3 3 0 0 0-4.5-4L8 22a4 4 0 0 0-1 2.6V33a5 5 0 0 0 5 5h12a3 3 0 0 0 0-6h1a3 3 0 0 0 0-6h1a3 3 0 0 0 1-5.8M44 21a2.5 2.5 0 0 1 0 5H27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8.5 9 4.5 9-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9m-3 0v3m-3-3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav gut">
+  <div class="navIn">
+    <a class="logo" href="#top" aria-label="Cloche, home">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span><b>Cloche</b><small>From: your mailboxes<br>To: Claude, read only</small></span>
+    </a>
+    <nav class="navLinks" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#window">What it can do</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/jsuch11/cloche">GitHub</a>
+    </nav>
+    <a class="btn ink navCta" href="https://github.com/jsuch11/cloche/releases/latest/download/cloche.mcpb" data-fast-goal="download_nav">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero gut" aria-labelledby="h1">
+    <div class="envelope">
+      <svg class="stamp" viewBox="0 0 86 104" aria-hidden="true"><defs><mask id="perf"><rect width="86" height="104" fill="#fff"/><g fill="#000"><circle cx="0.0" cy="0" r="3.1"/><circle cx="0.0" cy="104" r="3.1"/><circle cx="8.6" cy="0" r="3.1"/><circle cx="8.6" cy="104" r="3.1"/><circle cx="17.2" cy="0" r="3.1"/><circle cx="17.2" cy="104" r="3.1"/><circle cx="25.8" cy="0" r="3.1"/><circle cx="25.8" cy="104" r="3.1"/><circle cx="34.4" cy="0" r="3.1"/><circle cx="34.4" cy="104" r="3.1"/><circle cx="43.0" cy="0" r="3.1"/><circle cx="43.0" cy="104" r="3.1"/><circle cx="51.6" cy="0" r="3.1"/><circle cx="51.6" cy="104" r="3.1"/><circle cx="60.2" cy="0" r="3.1"/><circle cx="60.2" cy="104" r="3.1"/><circle cx="68.8" cy="0" r="3.1"/><circle cx="68.8" cy="104" r="3.1"/><circle cx="77.4" cy="0" r="3.1"/><circle cx="77.4" cy="104" r="3.1"/><circle cx="86.0" cy="0" r="3.1"/><circle cx="86.0" cy="104" r="3.1"/><circle cx="0" cy="0.0" r="3.1"/><circle cx="86" cy="0.0" r="3.1"/><circle cx="0" cy="8.7" r="3.1"/><circle cx="86" cy="8.7" r="3.1"/><circle cx="0" cy="17.3" r="3.1"/><circle cx="86" cy="17.3" r="3.1"/><circle cx="0" cy="26.0" r="3.1"/><circle cx="86" cy="26.0" r="3.1"/><circle cx="0" cy="34.7" r="3.1"/><circle cx="86" cy="34.7" r="3.1"/><circle cx="0" cy="43.3" r="3.1"/><circle cx="86" cy="43.3" r="3.1"/><circle cx="0" cy="52.0" r="3.1"/><circle cx="86" cy="52.0" r="3.1"/><circle cx="0" cy="60.7" r="3.1"/><circle cx="86" cy="60.7" r="3.1"/><circle cx="0" cy="69.3" r="3.1"/><circle cx="86" cy="69.3" r="3.1"/><circle cx="0" cy="78.0" r="3.1"/><circle cx="86" cy="78.0" r="3.1"/><circle cx="0" cy="86.7" r="3.1"/><circle cx="86" cy="86.7" r="3.1"/><circle cx="0" cy="95.3" r="3.1"/><circle cx="86" cy="95.3" r="3.1"/><circle cx="0" cy="104.0" r="3.1"/><circle cx="86" cy="104.0" r="3.1"/></g></mask></defs><rect width="86" height="104" fill="#fff" mask="url(#perf)"/><rect x="8" y="8" width="70" height="88" fill="#0e1a2b"/><path d="M27 56v-7a16 16 0 0 1 32 0v7" fill="none" stroke="#ffc627" stroke-width="3.2" stroke-linecap="round"/><path d="M23 57h40" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="43" cy="29.5" r="2.6" fill="#fff"/><text x="43" y="74" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.6" font-weight="600" letter-spacing=".8" fill="#fff">FREE</text><text x="43" y="85" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.6" font-weight="600" letter-spacing=".8" fill="#fff">OPEN SOURCE</text></svg>
+
+      <div class="heroCopy">
+        <h1 id="h1">Your inbox, under&nbsp;glass.</h1>
+        <p>Cloche lets Claude search and read all your mailboxes, from Gmail to Infomaniak to iCloud. <strong>It can't send, reply, move or delete.</strong> Not even by accident.</p>
+      </div>
+
+
+
+      <div class="window">
+  <svg class="postmark inked" viewBox="0 0 176 110" aria-hidden="true">
+        <defs><path id="ring" d="M55 55m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="55" cy="55" r="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="2.2" fill="currentColor"><textPath href="#ring">READ ONLY · CLOCHE · READ ONLY · CLOCHE ·</textPath></text>
+        <text x="55" y="52" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" font-weight="800" fill="currentColor">NEVER</text>
+        <text x="55" y="65" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" font-weight="800" fill="currentColor">SENT</text>
+        <path d="M104 32c9-6 18 6 27 0s18 6 27 0 12 4 16 2M104 48c9-6 18 6 27 0s18 6 27 0 12 4 16 2M104 64c9-6 18 6 27 0s18 6 27 0 12 4 16 2M104 80c9-6 18 6 27 0s18 6 27 0 12 4 16 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+        <div class="aperture">
+        <div class="letter" id="letter">
+          <span class="exTag">EXAMPLE</span>
+          <div class="msg">
+            <span class="who you" aria-hidden="true">J</span>
+            <div><b>You</b><p class="ask">Find the invoices I got in December, on all my accounts.</p></div>
+          </div>
+          <div class="msg">
+            <span class="who ai" aria-hidden="true"><svg><use href="#i-eye"/></svg></span>
+            <div>
+              <b>Claude, reading through Cloche</b>
+              <p class="answer">Three invoices arrived in December, one in each mailbox:</p>
+              <ul class="results">
+                <li><span class="acct g">Gmail</span><span class="subj">Nordbahn Telecom · December bill<small><span>Dec 4</span><span>billing@nordbahn.example</span></small></span><span class="att"><svg aria-hidden="true"><use href="#i-clip"/></svg>PDF</span></li>
+                <li><span class="acct i">Infomaniak</span><span class="subj">Atelier Lumen · Invoice 2041<small><span>Dec 9</span><span>hello@lumen.example</span></small></span><span class="att"><svg aria-hidden="true"><use href="#i-clip"/></svg>PDF</span></li>
+                <li><span class="acct c">iCloud</span><span class="subj">Cabinet Favre · Fees, Q4<small><span>Dec 12</span><span>compta@favre.example</span></small></span><span class="att"><svg aria-hidden="true"><use href="#i-clip"/></svg>PDF</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="tryRow">
+            <button class="tryBtn" type="button" id="tryReply" aria-describedby="rtsText"><svg aria-hidden="true"><use href="#i-reply"/></svg>Ask it to reply to Atelier Lumen</button>
+            <small>Go on, try.</small>
+          </div>
+          <div class="rts inked" aria-hidden="true">
+            <svg><use href="#i-hand"/></svg>
+            <strong>RETURN TO SENDER</strong>
+            <span>No tool to send mail. Not switched off: never loaded.</span>
+          </div>
+          <p class="sr" id="rtsText" aria-live="polite"></p>
+        </div>
+        <span class="film" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <a class="label" href="https://github.com/jsuch11/cloche/releases/latest/download/cloche.mcpb" data-fast-goal="download_hero">
+        <span class="labelR" aria-hidden="true">R</span>
+        <span class="labelBody">
+          <span class="labelTop"><span>REGISTERED · FREE</span><span>v0.1.0</span></span>
+          <span class="labelMain">Download for Mac<svg aria-hidden="true"><use href="#i-down"/></svg></span>
+          <span class="barcode" aria-hidden="true"></span>
+          <span class="labelFoot">cloche.mcpb · double-click to install</span>
+        </span>
+      </a>
+    </div>
+    <p class="works"><em>Works with</em><span>Gmail</span><span>Google Workspace</span><span>Infomaniak</span><span>iCloud</span><span>Yahoo</span><span>Fastmail</span><span>GMX</span><span>Zoho</span><span>Swisscom</span><span>Hostpoint</span><span>OVH</span><span>any IMAP</span></p>
+  </section>
+
+  <section class="sec gut" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <h2 id="h-how">Delivered in four steps.<br>No Terminal, ever.</h2>
+      <p class="lead">Everything happens in your browser and in Claude Desktop. It takes about five minutes.</p>
+      <div class="track">
+        <div class="trackHead"><span>Shipment <b>CLOCHE · Mac</b></span><span>Service <b>read only</b></span><span>Status <b>ready to install</b></span></div>
+        <ol class="steps">
+          <li class="step">
+            <span class="node" aria-hidden="true">1</span>
+            <h3>Make an app password</h3>
+            <p>A special code from your mail provider, just for Cloche. You can delete it any time without touching your account.</p>
+            <span class="where"><a href="https://myaccount.google.com/apppasswords">Google</a><a href="https://manager.infomaniak.com">Infomaniak</a><a href="https://account.apple.com">iCloud</a></span>
+          </li>
+          <li class="step">
+            <span class="node" aria-hidden="true">2</span>
+            <h3>Download Cloche</h3>
+            <p>One file, <span class="mono">cloche.mcpb</span>. Nothing else to install: no Node, no Homebrew.</p>
+          </li>
+          <li class="step">
+            <span class="node" aria-hidden="true">3</span>
+            <h3>Double-click it</h3>
+            <p>Claude Desktop opens and offers to install the extension. Click <b>Install</b>.</p>
+          </li>
+          <li class="step">
+            <span class="node" aria-hidden="true">4</span>
+            <h3>Fill in your accounts</h3>
+            <p>Address and app password, up to five mailboxes. Then just ask: “check my mail connections”.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut" id="window" aria-labelledby="h-win" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="h-win">What goes through the window,<br>and what comes back.</h2>
+      <div class="ledger">
+        <div class="col in">
+          <h3><svg aria-hidden="true"><use href="#i-eye"/></svg>Claude can</h3>
+          <ul>
+            <li>Search every account at once<small>Gmail + Infomaniak + iCloud…</small></li>
+            <li>Read messages and whole threads<small>without marking them read</small></li>
+            <li>Open attachments<small>up to 5 MB</small></li>
+            <li>Browse folders and labels<small>Inbox, All Mail, archives</small></li>
+            <li>See who writes to you<small>contacts, volumes, dates</small></li>
+          </ul>
+        </div>
+        <div class="col out">
+          <h3><svg aria-hidden="true"><use href="#i-back"/></svg>Returned to sender</h3>
+          <ul>
+            <li><span>Send or reply</span><small>tool not loaded</small></li>
+            <li><span>Forward</span><small>tool not loaded</small></li>
+            <li><span>Move or archive</span><small>tool not loaded</small></li>
+            <li><span>Delete</span><small>tool not loaded</small></li>
+            <li><span>Flag, label, mark as read</span><small>tool not loaded</small></li>
+          </ul>
+          <p class="why"><strong>It isn't a setting Claude could flip.</strong> Cloche starts the mail server in read-only mode, so these tools never exist in Claude's toolbox. Reading uses the gentle IMAP “peek”, which doesn't even mark a message as read.</p>
+          <svg class="mark inked" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="50" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="55" cy="55" r="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="55" y="61" text-anchor="middle" font-family="Geist, sans-serif" font-size="16" font-weight="800" fill="currentColor">VOID</text></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gut" id="privacy" aria-labelledby="h-priv">
+    <div class="lining sec gut">
+      <div class="wrap in">
+        <div>
+          <h2 id="h-priv">Sealed between your Mac and your provider.</h2>
+          <p class="lead">Like the patterned lining inside an envelope: nothing in between can read along.</p>
+          <ul class="facts">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No Cloche server, no account, no analytics inside the extension.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>App passwords are kept in your Mac's Keychain by Claude Desktop, never written to a file.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mail is fetched only when you ask Claude something, and what it reads becomes part of that conversation, like anything you'd paste.</span></li>
+          </ul>
+        </div>
+        <div class="route" aria-label="How your mail travels">
+          <div class="hop"><span class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></span><div><b>Your mail provider</b><span>Gmail, Infomaniak, iCloud…</span></div></div>
+          <div class="wire"><em>encrypted IMAP · read only</em></div>
+          <div class="hop"><span class="ic"><svg aria-hidden="true"><use href="#i-mac"/></svg></span><div><b>Cloche, on your Mac</b><span>inside Claude Desktop</span></div></div>
+          <div class="wire"><em>only what you asked about</em></div>
+          <div class="hop"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><div><b>Your conversation with Claude</b><span>answers, summaries, found files</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut" aria-labelledby="h-fine">
+    <div class="wrap fine">
+      <div>
+        <h2 id="h-fine">The honest fine print.</h2>
+        <p class="lead">What Cloche doesn't do yet, before you find out the hard way.</p>
+      </div>
+      <div class="fineList">
+        <div><b>Outlook, Hotmail, Microsoft 365</b><p>Not supported. Microsoft no longer accepts app passwords for this kind of access. Proton Mail needs its Bridge app, so it isn't supported either.</p></div>
+        <div><b>A few non-mail tools</b><p>The mail engine also offers to add a Calendar event or a Reminder, copy a verification code, or show a notification. None of them touch your mail. Prefer them off? Switch them off in Claude Desktop → Settings → Extensions → Cloche.</p></div>
+        <div><b>Attachments</b><p>Claude can open an attachment up to 5 MB in the conversation. Saving it to a folder on your Mac comes with a later version.</p></div>
+        <div><b>The app password isn't limited</b><p>Providers don't make read-only app passwords: the one you give Cloche could send or delete mail in other software. Cloche never uses it that way. Keep it to Cloche, and delete it at your provider when you stop using Cloche.</p></div>
+        <div><b>“Unverified” on install</b><p>Cloche isn't signed yet, so Claude Desktop shows it as unverified. The code is all on GitHub.</p></div>
+        <div><b>Mac only</b><p>macOS, on Apple silicon or Intel, with Claude Desktop. No Windows build yet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut" aria-labelledby="h-open" style="padding-top:0">
+    <div class="wrap open">
+      <div>
+        <h2 id="h-open">Built in the open.</h2>
+        <p class="lead">Cloche is a small, readable wrapper around <a href="https://github.com/codefuturist/email-mcp">email-mcp</a> by codefuturist, bundled unmodified. One script finds your mail servers and locks the read-only switch; you can read it in five minutes.</p>
+        <p class="lead">Free and MIT licensed. email-mcp is LGPL-3.0.</p>
+      </div>
+      <div class="gh">
+        <div class="ghTop"><svg aria-hidden="true"><use href="#i-gh"/></svg><a href="https://github.com/jsuch11/cloche">jsuch11/cloche</a><span>Public</span></div>
+        <div class="files">
+          <div>manifest.json<i>the install form</i></div>
+          <div>server/start.sh<i>finds servers, forces read-only</i></div>
+          <div>scripts/build-extension.sh<i>verified download + pack</i></div>
+          <div>README.fr.md<i>guide en français</i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut" id="faq" aria-labelledby="h-faq" style="padding-top:0">
+    <div class="wrap faq">
+      <div>
+        <h2 id="h-faq">Questions, answered.</h2>
+        <p class="lead">Something else? <a href="https://github.com/jsuch11/cloche/issues">Ask on GitHub</a>.</p>
+      </div>
+      <div class="qa">
+        <details><summary>Is it really free?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Cloche is open source under the MIT license. There's no paid plan and no account to create.</p></details>
+        <details><summary>Why an app password and not my normal password?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>An app password opens your mailbox but not the rest of your account, can be deleted at any time without changing your real password, and keeps your two-step verification intact. Google, Infomaniak and iCloud all offer them.</p></details>
+        <details><summary>Is the app password itself read-only?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No, and it's worth knowing. Mail providers don't offer read-only passwords for this kind of connection: an app password unlocks the whole mailbox, sending and deleting included. Cloche is read-only because it never gives Claude the tools to send, move or delete, not because the password is limited. So treat the app password like a key: create one just for Cloche, don't reuse or share it, and delete it at your provider if you stop using Cloche or think it leaked. Deleting it cuts Cloche off instantly and changes nothing else on your account.</p></details>
+        <details><summary>Does Claude read all my mail in the background?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Cloche fetches mail only when you ask Claude a question that needs it, and only what that question needs. A local copy is kept on your Mac to make searches faster.</p></details>
+        <details><summary>Can Claude really not send anything?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not through Cloche. The tools for sending, replying, forwarding, moving, flagging and deleting are never loaded, so they don't exist for Claude. It isn't a preference Claude could ignore. The limit lives in Cloche, not in your app password: see the next question.</p></details>
+        <details><summary>Can I add more accounts later?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, up to five. Open Claude Desktop → Settings → Extensions → Cloche and fill in the next empty account.</p></details>
+        <details><summary>My address isn't Gmail or iCloud. Will it work?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Probably. Cloche looks up who handles mail for your domain, so a business address hosted at Google Workspace or Infomaniak is recognised on its own. For anything else, type your provider's IMAP server in the “Custom servers” field.</p></details>
+        <details><summary>How do I uninstall it?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Claude Desktop → Settings → Extensions → Cloche → Uninstall. Then delete the app passwords you created at your provider.</p></details>
+        <details><summary>Is there a guide in French?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui : <a href="https://github.com/jsuch11/cloche/blob/main/README.fr.md">le guide complet en français</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="gut" id="download" aria-labelledby="h-dl">
+    <div class="back">
+      <svg class="seal inked" viewBox="0 0 110 110" aria-hidden="true"><defs><path id="sealRing" d="M55 55m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><circle cx="55" cy="55" r="50" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="55" cy="55" r="31" fill="none" stroke="currentColor" stroke-width="1.6"/><text font-family="Geist Mono, monospace" font-size="10" font-weight="600" letter-spacing="2.4" fill="currentColor"><textPath href="#sealRing">SEALED · READ ONLY · SEALED · READ ONLY ·</textPath></text><path d="M40 66v-7a15 15 0 0 1 30 0v7M36 67h38" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="55" cy="40" r="2.6" fill="currentColor"/></svg>
+      <h2 id="h-dl">Seal it. Ask away.</h2>
+      <p>Download Cloche, double-click, and ask Claude about your mail. Nothing leaves the envelope.</p>
+      <div class="backCta">
+        <a class="btn ink" href="https://github.com/jsuch11/cloche/releases/latest/download/cloche.mcpb" data-fast-goal="download_footer"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+        <a class="btn line" href="https://github.com/jsuch11/cloche"><svg aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub</a>
+      </div>
+      <small>Free · macOS · Claude Desktop · <a href="https://github.com/jsuch11/cloche/blob/main/README.fr.md">Guide en français</a></small>
+    </div>
+  </section>
+</main>
+
+<footer class="gut">
+  <div class="wrap footIn">
+    <div>
+      <a class="logo" href="#top" aria-label="Cloche, back to top"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Cloche</b><small>your inbox, under glass</small></span></a>
+      <p>A read-only mail extension for Claude Desktop. Made by the maker of <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p>
+    </div>
+    <div><h4>Get it</h4><ul><li><a href="https://github.com/jsuch11/cloche/releases/latest">Latest release</a></li><li><a href="#how">How it works</a></li><li><a href="https://github.com/jsuch11/cloche/blob/main/README.fr.md">Guide en français</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/jsuch11/cloche">GitHub</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Report a problem</a></li><li><a href="https://github.com/codefuturist/email-mcp">email-mcp</a></li></ul></div>
+    <div><h4>Page</h4><ul><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>MIT licensed. Not affiliated with Anthropic, Google, Infomaniak or Apple.</span><span>Example conversation and senders are illustrative.</span></div>
+</footer>
+
+<script>
+(()=>{
+  const btn=document.getElementById('tryReply'),letter=document.getElementById('letter'),live=document.getElementById('rtsText');
+  btn.addEventListener('click',()=>{
+    letter.classList.remove('returned');void letter.offsetWidth;letter.classList.add('returned');
+    btn.setAttribute('aria-pressed','true');
+    live.textContent='Return to sender. Cloche has no tool to send mail: it is not switched off, it was never loaded.';
+    if(window.datafast)try{window.datafast('try_reply')}catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

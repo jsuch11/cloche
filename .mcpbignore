@@ -1,0 +1,13 @@
+scripts/
+site/
+docs/
+branding/
+dist/
+.impeccable/
+.github/
+.git/
+.gitignore
+PRODUCT.md
+DESIGN.md
+README.fr.md
+.DS_Store

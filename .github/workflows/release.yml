@@ -1,0 +1,31 @@
+name: Release
+# Publishing a release on GitHub (which creates its tag) builds cloche.mcpb and attaches it.
+# "Run workflow" builds the current main branch and attaches it to an existing release instead.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach cloche.mcpb to (e.g. v0.1.0)"
+        required: true
+permissions:
+  contents: write
+  attestations: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build cloche.mcpb (downloads and verifies email-mcp)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/build-extension.sh
+      - name: Attach cloche.mcpb to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" dist/cloche.mcpb --clobber
