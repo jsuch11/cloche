@@ -248,8 +248,14 @@
     <div class="lastIn">
       <h2 id="h-wait">Join the waitlist</h2>
       <p>You get an email when there's a place. No newsletter.</p>
-      <a class="btn ink big" href="mailto:hello@usecloche.app?subject=Cloche" data-fast-goal="waitlist_mail">Send an email</a>
-      <p class="note">Your mail app opens with the address hello@usecloche.app. An empty message is enough.</p>
+      <form class="wait" id="wait" action="https://app.usecloche.app/waitlist" method="post" data-ready="yes">
+        <input type="hidden" name="ref" id="ref"><input type="hidden" name="lang" value="en"><div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="prov">Your main mailbox (optional)</label><select id="prov" name="provider"><option value="">Choose a provider</option><option translate="no" value="Gmail">Gmail</option><option translate="no" value="Google Workspace">Google Workspace</option><option translate="no" value="Outlook.com and Hotmail">Outlook.com and Hotmail</option><option translate="no" value="Microsoft 365">Microsoft 365</option><option translate="no" value="iCloud Mail">iCloud Mail</option><option translate="no" value="Yahoo Mail">Yahoo Mail</option><option translate="no" value="Infomaniak">Infomaniak</option><option translate="no" value="Fastmail">Fastmail</option><option translate="no" value="Zoho Mail">Zoho Mail</option><option translate="no" value="GMX">GMX</option><option translate="no" value="WEB.DE">WEB.DE</option><option translate="no" value="Swisscom (Bluewin)">Swisscom (Bluewin)</option><option translate="no" value="Proton Mail">Proton Mail</option><option>Other or own domain</option></select></div>
+        <button class="btn ink big" type="submit">Join the waitlist</button>
+        <p class="note">You get an email to confirm, then your invitation, and now and then a question. You can stop at any time. <a href="/privacy/">Privacy</a></p>
+        <p class="status" id="wstat" role="status"></p>
+      </form>
     </div>
   </section>
 </main>

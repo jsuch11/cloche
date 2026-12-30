@@ -247,8 +247,14 @@
     <div class="lastIn">
       <h2 id="h-wait">Rejoindre la liste d’attente</h2>
       <p>Vous recevez un e-mail quand une place se libère. Pas de newsletter.</p>
-      <a class="btn ink big" href="mailto:hello@usecloche.app?subject=Cloche" data-fast-goal="waitlist_mail">Envoyer un e-mail</a>
-      <p class="note">Votre messagerie s’ouvre avec l’adresse hello@usecloche.app. Un message vide suffit.</p>
+      <form class="wait" id="wait" action="https://app.usecloche.app/waitlist" method="post" data-ready="yes">
+        <input type="hidden" name="ref" id="ref"><input type="hidden" name="lang" value="fr"><div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="email">Votre adresse mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="prov">Votre boîte mail principale (facultatif)</label><select id="prov" name="provider"><option value="">Choisir un fournisseur</option><option translate="no" value="Gmail">Gmail</option><option translate="no" value="Google Workspace">Google Workspace</option><option translate="no" value="Outlook.com and Hotmail">Outlook.com et Hotmail</option><option translate="no" value="Microsoft 365">Microsoft 365</option><option translate="no" value="iCloud Mail">iCloud Mail</option><option translate="no" value="Yahoo Mail">Yahoo Mail</option><option translate="no" value="Infomaniak">Infomaniak</option><option translate="no" value="Fastmail">Fastmail</option><option translate="no" value="Zoho Mail">Zoho Mail</option><option translate="no" value="GMX">GMX</option><option translate="no" value="WEB.DE">WEB.DE</option><option translate="no" value="Swisscom (Bluewin)">Swisscom (Bluewin)</option><option translate="no" value="Proton Mail">Proton Mail</option><option>Autre ou domaine personnel</option></select></div>
+        <button class="btn ink big" type="submit">Rejoindre la liste d’attente</button>
+        <p class="note">Vous recevez un e-mail pour confirmer, puis votre invitation, et de temps en temps une question. Vous pouvez arrêter à tout moment. <a href="/privacy/">Confidentialité</a></p>
+        <p class="status" id="wstat" role="status"></p>
+      </form>
     </div>
   </section>
 </main>
