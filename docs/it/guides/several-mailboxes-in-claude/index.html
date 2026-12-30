@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Come usare più caselle di posta in Claude · Cloche</title>
+<meta name="description" content="Gmail, iCloud, GMX, Infomaniak e il tuo dominio in una sola conversazione con Claude: quale collegamento per quale casella, passo dopo passo.">
+<meta name="theme-color" content="#ffc627">
+<meta property="og:title" content="Come usare più caselle di posta in Claude · Cloche">
+<meta property="og:description" content="Gmail, iCloud, GMX, Infomaniak e il tuo dominio in una sola conversazione con Claude: quale collegamento per quale casella, passo dopo passo.">
+<meta property="og:image" content="https://usecloche.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://usecloche.app/it/guides/several-mailboxes-in-claude/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://usecloche.app/it/guides/several-mailboxes-in-claude/">
+<link rel="alternate" hreflang="en" href="https://usecloche.app/guides/several-mailboxes-in-claude/">
+<link rel="alternate" hreflang="de" href="https://usecloche.app/de/guides/several-mailboxes-in-claude/">
+<link rel="alternate" hreflang="es" href="https://usecloche.app/es/guides/several-mailboxes-in-claude/">
+<link rel="alternate" hreflang="fr" href="https://usecloche.app/fr/guides/several-mailboxes-in-claude/">
+<link rel="alternate" hreflang="it" href="https://usecloche.app/it/guides/several-mailboxes-in-claude/">
+<link rel="alternate" hreflang="x-default" href="https://usecloche.app/guides/several-mailboxes-in-claude/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cloche.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Come usare più caselle di posta in Claude","description":"Gmail, iCloud, GMX, Infomaniak e il tuo dominio in una sola conversazione con Claude: quale collegamento per quale casella, passo dopo passo.","inLanguage":"it","mainEntityOfPage":"https://usecloche.app/it/guides/several-mailboxes-in-claude/","image":"https://usecloche.app/share.png","dateModified":"2026-12-30","author":{"@type":"Organization","@id":"https://usecloche.app/#cloche","name":"Cloche","url":"https://usecloche.app/","logo":"https://usecloche.app/icon.png","email":"hello@usecloche.app"},"publisher":{"@type":"Organization","@id":"https://usecloche.app/#cloche","name":"Cloche","url":"https://usecloche.app/","logo":"https://usecloche.app/icon.png","email":"hello@usecloche.app"}}]}</script>
+<script>window.datafast=window.datafast||function(){(window.datafast.q=window.datafast.q||[]).push(arguments)};</script>
+<script defer data-website-id="dfid_AOhH1s3A1ulXo1EHSyVFe" data-domain="usecloche.app" src="https://datafa.st/js/script.cookieless.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="230" fill="#ffc627"/>
+      <circle cx="512" cy="196" r="54" fill="#0e1a2b"/>
+      <path d="M208 722V576a304 304 0 0 1 608 0v146" fill="none" stroke="#0e1a2b" stroke-width="72"/>
+      <path d="M302 722V576a210 210 0 0 1 420 0v146z" fill="#0e1a2b"/>
+      <path d="M318 578 512 696 706 578" fill="none" stroke="#ffc627" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 806h704" stroke="#0e1a2b" stroke-width="66" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6v1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><path d="M44 21H18l5-6a3 3 0 0 0-4.5-4L8 22a4 4 0 0 0-1 2.6V33a5 5 0 0 0 5 5h12a3 3 0 0 0 0-6h1a3 3 0 0 0 0-6h1a3 3 0 0 0 1-5.8M44 21a2.5 2.5 0 0 1 0 5H27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8.5 9 4.5 9-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9m-3 0v3m-3-3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav gut"><div class="navIn">
+<a class="logo" href="/it/" aria-label="Cloche"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+<nav class="navLinks" aria-label="Pagine"><a href="/it/help/">Guide per le caselle</a><a href="/it/#pricing">Prezzi</a><a href="/it/mac/">Gratis per Mac</a></nav>
+<a class="btn ink navCta" href="/it/#waitlist">Iscriviti alla lista d’attesa</a></div></header><main class="gut"><article class="doc"><h1>Come usare più caselle di posta in Claude</h1>
+<div class="answerBox"><p><strong>Claude si collega da solo a Gmail e a Microsoft 365.</strong></p><p>Per iCloud, GMX, Infomaniak o un indirizzo sul tuo dominio, aggiungi un servizio che apre le altre caselle, come Cloche. Claude risponde allora da tutte, in una sola conversazione.</p></div>
+<h2>Quale soluzione per quale casella</h2>
+<table class="srv"><tbody>
+<tr><th scope="row">Gmail e Google Workspace</th><td>Il collegamento Gmail di Claude. Da dicembre 2026 accetta più account Google, in versione beta, con i piani Free, Pro e Max.</td></tr>
+<tr><th scope="row">Microsoft 365</th><td>Il collegamento Microsoft di Claude.</td></tr>
+<tr><th scope="row">iCloud, Yahoo, GMX, WEB.DE, Infomaniak, Fastmail, Zoho, il tuo dominio</th><td>Un servizio come Cloche. <a href="/it/help/">Vedi la guida del tuo provider</a>.</td></tr>
+</tbody></table>
+<h2>Tutta la tua posta è su Google</h2>
+<p>Allora forse Cloche non ti serve. In Claude, apri Gmail in “Customize” e scegli “Add another account”.</p>
+<h2>La tua posta è in posti diversi</h2>
+<ol class="guide">
+<li>Dal tuo provider di posta, crea una password per Cloche. <a href="/it/help/">Le guide</a> mostrano dove, per ogni provider.</li>
+<li>Aggiungi la casella in Cloche e spunta cosa può farci Claude: leggere, scrivere bozze, inviare, riordinare o eliminare.</li>
+<li>Fai lo stesso con le altre caselle.</li>
+<li>In Claude, apri “Customize”, poi “Connectors”. Fai clic su “+ Add”, poi su “Add custom connector”, e incolla l’indirizzo di Cloche.</li>
+<li>Fai una domanda su tutta la posta insieme: “Cosa è arrivato da venerdì che aspetta una risposta?”</li>
+</ol>
+<p>Il piano gratuito di Claude permette un solo collegamento di questo tipo. Qui ne basta uno, perché Cloche riunisce tutte le tue caselle.</p>
+<h2>Altre due soluzioni</h2>
+<ul class="bul">
+<li><strong>Inoltrare tutto a un solo indirizzo.</strong> Non c’è niente da installare. Ma la posta di lavoro finisce in una casella privata, e le risposte partono dall’indirizzo sbagliato se non imposti anche quello.</li>
+<li><strong>Usare un programma sul tuo computer.</strong> Le password restano a te, e funziona solo su quel computer. <a href="/it/mac/">Cloche per Mac</a> lo fa gratis. Può solo leggere.</li>
+</ul>
+<h2>Prima di affidare la posta a un servizio</h2>
+<p>Chiedi chi lo gestisce e in quale paese. Guarda se puoi mettere limiti per ogni casella, se tiene una copia dei messaggi e come togliergli l’accesso. <a href="/it/guides/email-and-ai-safety/">È sicuro dare a un assistente IA l’accesso alla posta?</a></p>
+<h2>E ChatGPT?</h2>
+<p>ChatGPT si collega da solo a Gmail e, da ottobre 2026, a iCloud Mail. Accetta anche più account. Cloche oggi funziona con Claude, e ChatGPT è il prossimo.</p>
+<p>Cloche è aperto su invito. <a href="/it/#waitlist">Iscriviti alla lista d’attesa</a></p>
+<h2>Da dove vengono queste informazioni</h2>
+<p>Letto a dicembre 2026 sulle pagine delle aziende stesse. Può cambiare.</p>
+<ul class="bul"><li><a href="https://claude.com/changelog/connect-multiple-google-accounts" rel="noopener">claude.com · connect-multiple-google-accounts</a></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" rel="noopener">support.claude.com · custom-connectors</a></li><li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" rel="noopener">help.openai.com · chatgpt-release-notes</a></li></ul>
+</article></main><footer class="gut">
+  <div class="wrap footIn">
+    <div><a class="logo" href="/it/" aria-label="Cloche, pagina iniziale"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+      <p>Per chi ha più di una casella email. Tutte nel tuo assistente IA, e decidi tu che cosa può fare.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/it/#limits">Che cosa può fare</a></li><li><a href="/it/#pricing">Prezzi</a></li><li><a href="/it/mac/">Gratis per Mac</a></li></ul></div>
+    <div><h4>Aiuto</h4><ul><li><a href="/it/help/">Guide per le caselle</a></li><li><a href="/it/guides/several-mailboxes-in-claude/">Più caselle in Claude</a></li><li><a href="/it/guides/email-and-ai-safety/">È sicuro?</a></li><li><a href="/it/#faq">Domande frequenti</a></li><li><a href="/it/technical/">Dettagli tecnici</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Segnala un problema</a></li></ul></div>
+    <div><h4>Note legali</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Condizioni</a></li></ul></div>
+  </div>
+  <nav class="wrap langs" aria-label="Language" translate="no"><a href="/guides/several-mailboxes-in-claude/" lang="en" hreflang="en" data-lang="en">English</a><a href="/de/guides/several-mailboxes-in-claude/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/guides/several-mailboxes-in-claude/" lang="es" hreflang="es" data-lang="es">Español</a><a href="/fr/guides/several-mailboxes-in-claude/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/guides/several-mailboxes-in-claude/" lang="it" hreflang="it" data-lang="it" aria-current="true">Italiano</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
+  <div class="wrap legal"><span>Nessun legame con Anthropic, OpenAI, Google, Microsoft, Apple o altri provider di posta.</span><span>Le conversazioni e i mittenti degli esempi sono inventati.</span></div>
+</footer>
+</body>
+</html>

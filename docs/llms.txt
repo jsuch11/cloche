@@ -1,0 +1,90 @@
+# Cloche
+
+> Cloche connects all of a person's mailboxes (Gmail, iCloud, Yahoo, GMX, Infomaniak, an address on their own domain) to an AI assistant such as Claude, through one connection. For each mailbox, the person ticks what the assistant may do: read, write drafts, send, organize, delete.
+
+Cloche is an independent service, for people with more than one mailbox. It is open by invitation, with a waitlist on https://usecloche.app. It works with Claude today on the web, on computers and on phones; ChatGPT is next. Outlook.com and Microsoft 365 mailboxes can't be connected yet. A separate free extension, Cloche for Mac, runs on the person's own Mac inside Claude Desktop and can only read.
+
+## Guides
+
+- [How to use several mailboxes in Claude](https://usecloche.app/guides/several-mailboxes-in-claude/): Gmail, iCloud, GMX, Infomaniak and your own domain in one Claude conversation: which connection fits which mailbox, step by step.
+- [Is it safe to give an AI assistant access to your email?](https://usecloche.app/guides/email-and-ai-safety/): What can go wrong when Claude or ChatGPT reads your email, how to let it read without sending, and how to keep the risk low.
+- [Technical details](https://usecloche.app/technical/): what each box allows, limits, security, what is not guaranteed
+- [Cloche for Mac](https://usecloche.app/mac/): free, open source, read only
+- [Privacy](https://usecloche.app/privacy/)
+
+## Mail providers that work
+
+- [Gmail](https://usecloche.app/help/gmail/): Works with an app password
+- [Google Workspace](https://usecloche.app/help/google-workspace/): Works with an app password
+- [iCloud Mail](https://usecloche.app/help/icloud/): Works with an app password
+- [Yahoo Mail](https://usecloche.app/help/yahoo/): Works with an app password
+- [Infomaniak](https://usecloche.app/help/infomaniak/): Works with a device password
+- [Fastmail](https://usecloche.app/help/fastmail/): Works with an app password
+- [Zoho Mail](https://usecloche.app/help/zoho/): Works with an app password
+- [GMX (gmx.com, gmx.fr, gmx.es)](https://usecloche.app/help/gmx-com/): Works with an app password
+- [GMX](https://usecloche.app/help/gmx/): Works with an app password
+- [WEB.DE](https://usecloche.app/help/webde/): Works with your mailbox password, or an app password
+- [Swisscom (Bluewin)](https://usecloche.app/help/swisscom/): Works with your mailbox password
+- [AOL Mail](https://usecloche.app/help/aol/): Works with an app password
+- [mail.com](https://usecloche.app/help/mailcom/): Works with an app password
+- [Posteo](https://usecloche.app/help/posteo/): Works with an app password
+- [mailbox.org](https://usecloche.app/help/mailbox-org/): Works with an app password
+- [T-Online (Telekom)](https://usecloche.app/help/t-online/): Works with an app password
+- [Hostpoint](https://usecloche.app/help/hostpoint/): Works with your mailbox password
+- [OVHcloud](https://usecloche.app/help/ovh/): Works with your mailbox password
+- [IONOS](https://usecloche.app/help/ionos/): Works with your mailbox password, or an app password
+- [Gandi](https://usecloche.app/help/gandi/): Works with your mailbox password
+- [Hostinger](https://usecloche.app/help/hostinger/): Works with your mailbox password, or an app password
+- [Namecheap Private Email](https://usecloche.app/help/namecheap/): Works with an app password
+- [Orange (France)](https://usecloche.app/help/orange-fr/): Works with an app password
+- [La Poste](https://usecloche.app/help/laposte/): Works with your mailbox password
+- [Free](https://usecloche.app/help/free/): Works with your mailbox password
+- [SFR](https://usecloche.app/help/sfr/): Works with your mailbox password
+- [Libero](https://usecloche.app/help/libero/): Works with your mailbox password, or an app password
+- [Virgin Media](https://usecloche.app/help/virgin-media/): Works with an app password
+- [Xfinity (Comcast)](https://usecloche.app/help/xfinity/): Works with your mailbox password
+- [AT&T Mail](https://usecloche.app/help/att/): Works with an app password
+- [WP Poczta](https://usecloche.app/help/wp-pl/): Works with your mailbox password, or an app password
+- [Seznam](https://usecloche.app/help/seznam/): Works with your mailbox password, or an app password
+- [Naver](https://usecloche.app/help/naver/): Works with an app password
+- [Zoho Mail (zoho.eu)](https://usecloche.app/help/zoho-eu/): Works with an app password
+- [Zoho Workplace (zoho.eu)](https://usecloche.app/help/zoho-own-eu/): Works with an app password
+- [Zoho Workplace](https://usecloche.app/help/zoho-own/): Works with an app password
+- [Sunrise](https://usecloche.app/help/sunrise/): Works with your mailbox password
+- [Green.ch](https://usecloche.app/help/green-ch/): Works with your mailbox password
+- [cyon](https://usecloche.app/help/cyon/): Works with your mailbox password
+- [Cox](https://usecloche.app/help/cox/): Works with an app password
+- [Verizon](https://usecloche.app/help/verizon/): Works with an app password
+- [GoDaddy Email](https://usecloche.app/help/godaddy/): Works with your mailbox password
+- [Rackspace Email](https://usecloche.app/help/rackspace/): Works with your mailbox password
+- [Titan](https://usecloche.app/help/titan/): Works with your mailbox password, or an app password
+- [STRATO](https://usecloche.app/help/strato/): Works with your mailbox password
+- [Aruba](https://usecloche.app/help/aruba/): Works with your mailbox password, or an app password
+- [Aruba (aruba.it)](https://usecloche.app/help/aruba-it/): Works with your mailbox password, or an app password
+- [Migadu](https://usecloche.app/help/migadu/): Works with your mailbox password
+- [Purelymail](https://usecloche.app/help/purelymail/): Works with your mailbox password, or an app password
+- [Runbox](https://usecloche.app/help/runbox/): Works with your mailbox password, or an app password
+- [Mailfence](https://usecloche.app/help/mailfence/): Works with an app password
+- [StartMail](https://usecloche.app/help/startmail/): Works with a device password
+- [DreamHost](https://usecloche.app/help/dreamhost/): Works with your mailbox password
+- [Bouygues (Bbox)](https://usecloche.app/help/bouygues/): Works with your mailbox password
+- [freenet Mail](https://usecloche.app/help/freenet/): Works with your mailbox password
+- [Telenet](https://usecloche.app/help/telenet/): Works with your mailbox password
+- [KPN](https://usecloche.app/help/kpn/): Works with your mailbox password
+- [Ziggo](https://usecloche.app/help/ziggo/): Works with your mailbox password
+- [BT Email](https://usecloche.app/help/bt/): Works with your mailbox password
+- [Sky](https://usecloche.app/help/sky/): Works with your mailbox password
+- [Onet Poczta](https://usecloche.app/help/onet/): Works with an app password
+- [UOL](https://usecloche.app/help/uol/): Works with your mailbox password
+- [Telstra](https://usecloche.app/help/telstra/): Works with an app password
+- [Optus](https://usecloche.app/help/optus/): Works with your mailbox password
+
+## Mail providers that can't be connected yet
+
+- [Outlook.com and Hotmail](https://usecloche.app/help/outlook/): Not yet: needs Microsoft sign-in
+- [Microsoft 365](https://usecloche.app/help/microsoft-365/): Not yet: needs Microsoft sign-in
+- [Proton Mail](https://usecloche.app/help/proton/): Not supported
+- [Tuta](https://usecloche.app/help/tuta/): Not possible
+- [HEY](https://usecloche.app/help/hey/): Not possible
+
+The site is also in French (https://usecloche.app/fr/), German (https://usecloche.app/de/), Italian (https://usecloche.app/it/) and Spanish (https://usecloche.app/es/).

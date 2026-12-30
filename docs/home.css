@@ -108,7 +108,16 @@
 .lastIn{max-width:480px;margin-inline:auto;text-align:center}
 .lastIn>p{margin-top:12px;color:var(--soft);font-size:18px}
 .home .wait{display:grid;gap:18px;margin-top:30px;text-align:left;max-width:none}
-.home .wait .btn{justify-content:center;width:100%}
+.home .wait .btn{justify-content:center;width:100%;border:0;cursor:pointer}
+.mine{border:0;margin:0;padding:0;min-width:0}.mine legend{padding:0;font-weight:600;margin-bottom:12px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;cursor:pointer}
+.picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.picks span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--hair);border-radius:99px;background:var(--sheet);font-size:16px;font-weight:500}
+.picks label:hover span{border-color:var(--soft)}
+.picks :checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.picks :focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.mine .more{display:none;margin-top:16px}.mine:has(#other:checked) .more{display:block}
 .home .note{font-size:14.5px;color:var(--soft);text-align:center}
 .home .status{min-height:1.6em;text-align:center;font-weight:550}
 
