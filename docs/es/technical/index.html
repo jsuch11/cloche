@@ -63,7 +63,7 @@
 <ul class="bul">
 <li><span>Cloche es un servidor MCP remoto:</span> <code translate="no">https://app.usecloche.app/mcp</code></li>
 <li>El acceso pasa por OAuth 2.1 con PKCE. Una clave de acceso dura una hora. Puedes desconectar una app cuando quieras.</li>
-<li>Funciona con Claude (web, ordenador, móvil) y Claude Code. Todavía no con otras apps.</li>
+<li>Funciona con Claude (web, ordenador, móvil) y con las apps de tu ordenador que inician sesión en local, como Claude Code. ChatGPT es el siguiente.</li>
 <li>El correo se lee por IMAP y se envía por SMTP, siempre cifrado. Se rechaza un servidor que solo ofrece un puerto sin cifrar. Los servidores y puertos están en <a href="/es/help/">la guía de cada proveedor</a>.</li>
 </ul>
 <h2>Qué permite cada casilla</h2>
@@ -93,7 +93,7 @@
 <h2>Qué saber antes de confiar</h2>
 <ul class="bul">
 <li>Los proveedores no ofrecen contraseñas limitadas a la lectura. Es Cloche quien hace respetar las casillas, no tu proveedor. Quien controle nuestro servidor podría técnicamente llegar a las cuentas conectadas.</li>
-<li>«Preguntarme antes de cada mensaje» depende de que Claude te enseñe el mensaje y transmita tu respuesta. Si de una cuenta nunca debe salir nada, deja «Enviar» vacío.</li>
+<li>«Preguntarme antes de cada mensaje» depende de que tu asistente te enseñe el mensaje y transmita tu respuesta. Si de una cuenta nunca debe salir nada, deja «Enviar» vacío.</li>
 <li>Ninguna empresa externa ha probado todavía la seguridad de Cloche.</li>
 <li>Una respuesta va a la dirección del remitente, aunque el mensaje pida responder a otra. No cita el original. No se pueden adjuntar archivos nuevos, y un borrador que contiene archivos no se envía.</li>
 </ul>
@@ -104,14 +104,14 @@
 </article></main><footer class="gut">
   <div class="wrap footIn">
     <div><a class="logo" href="/es/" aria-label="Cloche, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
-      <p>Tus cuentas de correo en Claude, con un límite para cada una. Hecho en Suiza por el creador de <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
-    <div><h4>Cloche</h4><ul><li><a href="/es/#limits">Qué puede hacer Claude</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/es/mac/">Gratis para Mac</a></li></ul></div>
+      <p>Para quien tiene más de una cuenta de correo. Todas en tu asistente de IA, y tú decides qué puede hacer.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/es/#limits">Qué puede hacer</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/es/mac/">Gratis para Mac</a></li></ul></div>
     <div><h4>Ayuda</h4><ul><li><a href="/es/help/">Guías por proveedor</a></li><li><a href="/es/#faq">Preguntas frecuentes</a></li><li><a href="/es/technical/">Detalles técnicos</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Informar de un problema</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacidad</a></li><li><a href="/terms/">Condiciones</a></li></ul></div>
   </div>
   <nav class="wrap langs" aria-label="Language" translate="no"><a href="/technical/" lang="en" hreflang="en" data-lang="en">English</a><a href="/de/technical/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/technical/" lang="es" hreflang="es" data-lang="es" aria-current="true">Español</a><a href="/fr/technical/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/technical/" lang="it" hreflang="it" data-lang="it">Italiano</a></nav>
 <script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
-  <div class="wrap legal"><span>S. Ventures Sàrl. Sin relación con Anthropic, Google, Microsoft, Apple ni ningún proveedor de correo.</span><span>Las conversaciones y los remitentes de los ejemplos son inventados.</span></div>
+  <div class="wrap legal"><span>Sin relación con Anthropic, OpenAI, Google, Microsoft, Apple ni ningún proveedor de correo.</span><span>Las conversaciones y los remitentes de los ejemplos son inventados.</span></div>
 </footer>
 </body>
 </html>

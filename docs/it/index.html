@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cloche: tutte le tue caselle email, insieme in Claude</title>
-<meta name="description" content="Collega Gmail, iCloud, Yahoo e il tuo dominio a Claude, e fai una sola domanda per tutte le caselle. Per ognuna spunti che cosa può fare Claude.">
+<title>Cloche: tutte le tue caselle email nel tuo assistente IA</title>
+<meta name="description" content="Collega Gmail, iCloud, Yahoo e il tuo dominio a un assistente IA come Claude, e fai una sola domanda per tutte le caselle. Per ognuna spunti che cosa può fare.">
 <meta name="theme-color" content="#ffc627">
-<meta property="og:title" content="Cloche: tutte le tue caselle email, insieme in Claude">
-<meta property="og:description" content="Collega Gmail, iCloud, Yahoo e il tuo dominio a Claude, e fai una sola domanda per tutte le caselle. Per ognuna spunti che cosa può fare Claude.">
+<meta property="og:title" content="Cloche: tutte le tue caselle email nel tuo assistente IA">
+<meta property="og:description" content="Collega Gmail, iCloud, Yahoo e il tuo dominio a un assistente IA come Claude, e fai una sola domanda per tutte le caselle. Per ognuna spunti che cosa può fare.">
 <meta property="og:image" content="https://usecloche.app/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -75,8 +75,8 @@
     <span class="knob" aria-hidden="true"></span>
     <div class="dome">
       <div class="intro">
-        <h1 id="h1">Tutte le tue caselle email, insieme in&nbsp;Claude</h1>
-        <p>Gmail, iCloud, <span data-local>Yahoo</span>, l’indirizzo della tua azienda. Chiedi una volta, e Claude cerca dappertutto.</p>
+        <h1 id="h1">Tutte le tue caselle email, insieme nel tuo assistente&nbsp;IA</h1>
+        <p>Gmail, iCloud, <span data-local>Yahoo</span>, l’indirizzo della tua azienda. Chiedi una volta, e il tuo assistente cerca dappertutto.</p>
         <a class="btn ink big" href="#waitlist" data-fast-goal="waitlist_hero">Iscriviti alla lista d’attesa</a>
         <small>Non è ancora aperto a tutti. Prezzo previsto: da 9 USD al mese. <a href="/it/mac/">Gratis su Mac, in sola lettura</a></small>
       </div>
@@ -110,7 +110,7 @@
             </div>
           </div>
         </div>
-        <p class="made">Un esempio con nomi inventati. Mostra che cosa risponde Claude, non la sua schermata esatta.</p>
+        <p class="made">Un esempio con nomi inventati. Mostra che cosa risponde il tuo assistente, non la sua schermata esatta.</p>
       </div>
     </div>
     <span class="plate" aria-hidden="true"></span>
@@ -144,20 +144,20 @@
       </li>
       <li>
         <div class="pic lvl" aria-hidden="true"><span class="sel">Leggere</span><span class="sel">Scrivere bozze</span><span>Inviare</span></div>
-        <h3>Spunta che cosa può fare Claude</h3>
+        <h3>Spunta che cosa può fare</h3>
         <p>Per ogni casella. Per esempio: solo leggere la posta privata, e scrivere bozze per il lavoro.</p>
       </li>
       <li>
-        <div class="pic conn" aria-hidden="true"><svg><use href="#mark"/></svg><span class="link"></span><span class="fieldlike">Claude</span></div>
-        <h3>Collega Claude</h3>
-        <p>Copia una riga nelle impostazioni di Claude e accedi. Poi funziona sul telefono e sul computer.</p>
+        <div class="pic conn" aria-hidden="true"><svg><use href="#mark"/></svg><span class="link"></span><span class="fieldlike">Il tuo assistente</span></div>
+        <h3>Collega il tuo assistente</h3>
+        <p>Copia una riga nelle sue impostazioni e accedi. Oggi funziona con Claude. ChatGPT è il prossimo.</p>
       </li>
     </ol>
   </section>
 
   <section class="sec gut band" id="limits" aria-labelledby="h-lim">
     <div class="head">
-      <h2 id="h-lim">Spunti tu che cosa può fare Claude</h2>
+      <h2 id="h-lim">Spunti tu che cosa può fare il tuo assistente</h2>
       <p>Ogni casella email ha le sue opzioni, e puoi cambiarle quando vuoi. Prova qui.</p>
     </div>
     <div class="ticks" id="ticks">
@@ -166,31 +166,31 @@
         <label><input type="checkbox" checked disabled><span><b>Leggere</b> Trovare e leggere i tuoi messaggi. Sempre attivo.</span></label>
         <label><input type="checkbox" data-may="draft" checked><span><b>Scrivere bozze</b> Le controlli e le invii tu.</span></label>
         <label><input type="checkbox" data-may="send" checked><span><b>Inviare</b> Scrivere, rispondere e inoltrare a tuo nome.</span></label>
-        <label class="under"><input type="checkbox" data-may="ask" checked><span><b>Chiedimi prima di ogni messaggio</b> Claude te lo mostra e aspetta il tuo sì.</span></label>
+        <label class="under"><input type="checkbox" data-may="ask" checked><span><b>Chiedimi prima di ogni messaggio</b> Lo vedi nella chat, e aspetta il tuo sì.</span></label>
         <label><input type="checkbox" data-may="organise"><span><b>Riordinare</b> Archiviare, spostare nelle cartelle, aggiungere etichette.</span></label>
         <label><input type="checkbox" data-may="trash"><span><b>Eliminare</b> Spostare messaggi nel cestino.</span></label>
       </div>
       <ul class="then" aria-live="polite">
-        <li data-for="read"><p class="q">«Che cosa vuole Claire?»</p><p data-yes>Claude legge il suo messaggio e te lo dice.</p></li>
-        <li data-for="draft"><p class="q">«Prepara una risposta.»</p><p data-yes>La risposta ti aspetta nelle bozze.</p><p data-no hidden>Non permesso. Claude può solo dirti che cosa scriverebbe.</p></li>
-        <li data-for="send"><p class="q">«Inviala domani alle 8.»</p><p data-ask>Claude ti mostra il messaggio. Se dici di sì, parte domani alle 8.</p><p data-yes hidden>Parte domani alle 8, senza altre domande.</p><p data-no hidden>Non permesso. Da questa casella non parte niente.</p></li>
+        <li data-for="read"><p class="q">«Che cosa vuole Claire?»</p><p data-yes>Legge il suo messaggio e te lo dice.</p></li>
+        <li data-for="draft"><p class="q">«Prepara una risposta.»</p><p data-yes>La risposta ti aspetta nelle bozze.</p><p data-no hidden>Non permesso. Può solo dirti che cosa scriverebbe.</p></li>
+        <li data-for="send"><p class="q">«Inviala domani alle 8.»</p><p data-ask>Vedi il messaggio. Se dici di sì, parte domani alle 8.</p><p data-yes hidden>Parte domani alle 8, senza altre domande.</p><p data-no hidden>Non permesso. Da questa casella non parte niente.</p></li>
         <li data-for="organise" class="off"><p class="q">«Archivia le newsletter del mese scorso.»</p><p data-yes hidden>Lasciano la posta in arrivo. Le ritrovi nell’archivio.</p><p data-no>Non permesso. I tuoi messaggi restano dove sono.</p></li>
         <li data-for="trash" class="off"><p class="q">«Elimina la pubblicità.»</p><p data-yes hidden>Va nel cestino. Puoi recuperarla finché non viene svuotato.</p><p data-no>Non permesso. Non viene eliminato niente.</p></li>
       </ul>
     </div>
-    <p class="aside">Cloche controlla le opzioni a ogni richiesta. Se una non è spuntata, Claude non può farlo, anche se un’e-mail glielo ordina.</p>
+    <p class="aside">Cloche controlla le opzioni a ogni richiesta. Se una non è spuntata, il tuo assistente non può farlo, anche se un’e-mail glielo ordina.</p>
   </section>
 
   <section class="sec gut band" id="safety" aria-labelledby="h-safe">
     <div class="split">
       <div>
         <h2 id="h-safe">Che cosa succede alla tua posta</h2>
-        <p class="lead">Cloche è fatto da Jérémy di S. Ventures Sàrl, una piccola società di Renens, in Svizzera. Puoi scrivermi a <a href="mailto:hello@usecloche.app">hello@usecloche.app</a>.</p>
+        <p class="lead">Una domanda sulla tua posta o sui tuoi dati? Scrivi a <a href="mailto:hello@usecloche.app">hello@usecloche.app</a>.</p>
       </div>
       <dl>
-        <div><dt>I tuoi messaggi</dt><dd>Vengono recuperati quando chiedi qualcosa a Claude. Quello che Claude legge entra a far parte della tua conversazione con Anthropic. Cloche non ne conserva una copia permanente.</dd></div>
-        <div><dt>Le tue password</dt><dd>Sono conservate in forma cifrata e Claude non le vede mai. Con alcuni provider esiste solo la password normale: se hai usato quella, cambiala quando smetti di usare Cloche.</dd></div>
-        <div><dt>La tua cronologia</dt><dd>Puoi vedere ogni azione fatta da Claude e in quale casella. Oggetto e contenuto delle email non vengono registrati.</dd></div>
+        <div><dt>I tuoi messaggi</dt><dd>Vengono letti quando chiedi qualcosa. Quello che il tuo assistente legge entra nella conversazione, presso l’azienda che lo offre. Cloche non ne conserva una copia duratura.</dd></div>
+        <div><dt>Le tue password</dt><dd>Conservate cifrate. Il tuo assistente non le vede mai. Alcuni provider hanno solo la tua password normale. Se hai usato quella, cambiala quando smetti di usare Cloche.</dd></div>
+        <div><dt>La tua cronologia</dt><dd>Vedi ogni azione e la casella interessata. Oggetti e contenuti non vengono registrati.</dd></div>
         <div><dt>Il rischio da conoscere</dt><dd>I provider di posta non offrono password di sola lettura, quindi è Cloche a far rispettare il limite. Se preferisci non affidarti a un server, usa la versione gratuita per Mac.</dd></div>
       </dl>
     </div>
@@ -229,14 +229,16 @@
     <div class="split">
       <h2 id="h-faq">Domande</h2>
       <div class="qa">
-        <details><summary>Claude si collega già a Gmail. Perché usare Cloche?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Se tutta la tua posta è su Google, forse non ti serve: ora Claude può collegare da solo più account Google. Cloche è per chi ha posta anche altrove, su iCloud, Infomaniak, GMX o su un dominio proprio. Riunisce tutto nella stessa conversazione, e scegli tu che cosa può fare Claude in ogni casella.</p></details>
-        <details><summary>Devo pagare Claude?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Per ora no. Il piano gratuito di Claude permette di aggiungere un servizio a tua scelta, che può essere Cloche. Anthropic può cambiarlo.</p></details>
+        <details><summary>Con quali assistenti funziona?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oggi con Claude, sul web, sul computer e sul telefono. ChatGPT è il prossimo. Cloche usa uno standard aperto, quindi altri potranno seguire.</p></details>
+        <details><summary>Il mio assistente si collega già a Gmail. Perché usare Cloche?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Se tutta la tua posta è su Google, forse non ti serve. Cloche è per chi ha posta anche altrove, su iCloud, Infomaniak, GMX o su un dominio proprio. Riunisce tutto nella stessa conversazione, e scegli tu che cosa può fare il tuo assistente in ogni casella.</p></details>
+        <details><summary>Serve un piano a pagamento per il mio assistente?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Con Claude per ora no: il piano gratuito permette di aggiungere un servizio a tua scelta, che può essere Cloche. Questo può cambiare.</p></details>
         <details><summary>Funziona con Outlook?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Non ancora. Microsoft non accetta più le password per la posta, quindi Cloche deve prima integrare il suo accesso ufficiale. È la prossima cosa in lista.</p></details>
-        <details><summary>Un’email può ingannare Claude e fargli inviare qualcosa?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Può provarci: alcune e-mail contengono testo scritto per ingannare un’IA. Se «Inviare» non è spuntato, non può partire niente, qualunque cosa dica l’e-mail. Se lo è, lascia attivo «Chiedimi prima di ogni messaggio» e leggi quello che Claude ti mostra. Per una casella molto importante, spunta solo le bozze.</p></details>
+        <details><summary>Un’e-mail può spingere il mio assistente a inviare qualcosa?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Può provarci: alcune e-mail contengono testo scritto per ingannare un’IA. Se «Inviare» non è spuntato, non può partire niente, qualunque cosa dica l’e-mail. Se lo è, lascia attivo «Chiedimi prima di ogni messaggio» e leggi quello che ti viene mostrato. Per una casella molto importante, spunta solo le bozze.</p></details>
         <details><summary>Può rispondere nella stessa conversazione, con la mia firma?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sì. La risposta arriva sotto il messaggio a cui risponde, e puoi salvare una firma per ogni casella. I messaggi precedenti non vengono ripetuti sotto. Per inviare un file, può inoltrare un messaggio che lo contiene.</p></details>
+        <details><summary>Può scrivere come me?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sì. Per ogni casella descrivi come scrivi, oppure il tuo assistente lo propone a partire dai messaggi che hai inviato. Leggi il testo e lo salvi prima che venga usato.</p></details>
         <details><summary>Come smetto di usarlo?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Rimuovi la casella da Cloche. Puoi anche eliminare o cambiare la password presso il tuo provider di posta: a quel punto Cloche non può più aprirla.</p></details>
-        <details><summary>Quando apre?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Per ora lo usa un gruppo molto piccolo. Inviterò le persone in lista d’attesa poche alla volta. I primi 7 giorni sono gratis e ti scrivo prima del primo pagamento.</p></details>
-        <details><summary>È un prodotto di Anthropic?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Cloche è indipendente. Claude è di Anthropic.</p></details>
+        <details><summary>Quando apre?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Cloche funziona già con un gruppo molto piccolo. Chi è in lista d’attesa viene invitato poco a poco. I primi 7 giorni sono gratis, e ricevi un’e-mail prima del primo pagamento.</p></details>
+        <details><summary>È un prodotto di Anthropic o OpenAI?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Cloche è indipendente. Claude è di Anthropic, e ChatGPT di OpenAI.</p></details>
       </div>
     </div>
   </section>
@@ -244,9 +246,9 @@
   <section class="last gut" id="waitlist" aria-labelledby="h-wait">
     <div class="lastIn">
       <h2 id="h-wait">Iscriviti alla lista d’attesa</h2>
-      <p>Ti scrivo quando c’è posto. Niente newsletter.</p>
-      <a class="btn ink big" href="mailto:hello@usecloche.app?subject=Cloche" data-fast-goal="waitlist_mail">Scrivimi</a>
-      <p class="note">Si apre la tua posta con il mio indirizzo, hello@usecloche.app. Basta un messaggio vuoto.</p>
+      <p>Ricevi un’e-mail quando si libera un posto. Nessuna newsletter.</p>
+      <a class="btn ink big" href="mailto:hello@usecloche.app?subject=Cloche" data-fast-goal="waitlist_mail">Invia un’e-mail</a>
+      <p class="note">Si apre la tua posta con l’indirizzo hello@usecloche.app. Basta un messaggio vuoto.</p>
     </div>
   </section>
 </main>
@@ -254,14 +256,14 @@
 <footer class="gut">
   <div class="wrap footIn">
     <div><a class="logo" href="/it/" aria-label="Cloche, pagina iniziale"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
-      <p>Le tue caselle in Claude, con un limite per ognuna. Fatto in Svizzera da chi ha creato <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
-    <div><h4>Cloche</h4><ul><li><a href="/it/#limits">Che cosa può fare Claude</a></li><li><a href="/it/#pricing">Prezzi</a></li><li><a href="/it/mac/">Gratis per Mac</a></li></ul></div>
+      <p>Per chi ha più di una casella email. Tutte nel tuo assistente IA, e decidi tu che cosa può fare.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/it/#limits">Che cosa può fare</a></li><li><a href="/it/#pricing">Prezzi</a></li><li><a href="/it/mac/">Gratis per Mac</a></li></ul></div>
     <div><h4>Aiuto</h4><ul><li><a href="/it/help/">Guide per le caselle</a></li><li><a href="/it/#faq">Domande frequenti</a></li><li><a href="/it/technical/">Dettagli tecnici</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Segnala un problema</a></li></ul></div>
     <div><h4>Note legali</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Condizioni</a></li></ul></div>
   </div>
   <nav class="wrap langs" aria-label="Language" translate="no"><a href="/" lang="en" hreflang="en" data-lang="en">English</a><a href="/de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a><a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/" lang="it" hreflang="it" data-lang="it" aria-current="true">Italiano</a></nav>
 <script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
-  <div class="wrap legal"><span>S. Ventures Sàrl. Nessuna affiliazione con Anthropic, Google, Microsoft, Apple o altri provider di posta.</span><span>Le conversazioni e i mittenti degli esempi sono inventati.</span></div>
+  <div class="wrap legal"><span>Nessun legame con Anthropic, OpenAI, Google, Microsoft, Apple o altri provider di posta.</span><span>Le conversazioni e i mittenti degli esempi sono inventati.</span></div>
 </footer>
 
 <div hidden>

@@ -63,7 +63,7 @@
 <ul class="bul">
 <li><span>Cloche è un server MCP remoto:</span> <code translate="no">https://app.usecloche.app/mcp</code></li>
 <li>L’accesso passa da OAuth 2.1 con PKCE. Una chiave di accesso dura un’ora. Puoi scollegare un’app quando vuoi.</li>
-<li>Funziona con Claude (web, computer, telefono) e Claude Code. Non ancora con altre app.</li>
+<li>Funziona con Claude (web, computer, telefono) e con le app del tuo computer che accedono in locale, come Claude Code. ChatGPT è il prossimo.</li>
 <li>La posta si legge via IMAP e si invia via SMTP, sempre cifrata. Un server che offre solo una porta non cifrata viene rifiutato. Server e porte sono nella <a href="/it/help/">guida di ogni provider</a>.</li>
 </ul>
 <h2>Che cosa permette ogni opzione</h2>
@@ -93,7 +93,7 @@
 <h2>Che cosa sapere prima di fidarsi</h2>
 <ul class="bul">
 <li>I provider non offrono password limitate alla lettura. È Cloche a far rispettare le opzioni, non il tuo provider. Chi controlla il nostro server potrebbe tecnicamente raggiungere le caselle collegate.</li>
-<li>«Chiedimi prima di ogni messaggio» conta su Claude per mostrarti il messaggio e riportare la tua risposta. Se da una casella non deve mai partire niente, lascia «Inviare» vuoto.</li>
+<li>«Chiedimi prima di ogni messaggio» conta sul tuo assistente per mostrarti il messaggio e riportare la tua risposta. Se da una casella non deve mai partire niente, lascia «Inviare» vuoto.</li>
 <li>Nessuna azienda esterna ha ancora testato la sicurezza di Cloche.</li>
 <li>Una risposta va all’indirizzo del mittente, anche se il messaggio chiede di rispondere altrove. Non cita l’originale. Non si possono allegare nuovi file, e una bozza che contiene file non viene inviata.</li>
 </ul>
@@ -104,14 +104,14 @@
 </article></main><footer class="gut">
   <div class="wrap footIn">
     <div><a class="logo" href="/it/" aria-label="Cloche, pagina iniziale"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
-      <p>Le tue caselle in Claude, con un limite per ognuna. Fatto in Svizzera da chi ha creato <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
-    <div><h4>Cloche</h4><ul><li><a href="/it/#limits">Che cosa può fare Claude</a></li><li><a href="/it/#pricing">Prezzi</a></li><li><a href="/it/mac/">Gratis per Mac</a></li></ul></div>
+      <p>Per chi ha più di una casella email. Tutte nel tuo assistente IA, e decidi tu che cosa può fare.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/it/#limits">Che cosa può fare</a></li><li><a href="/it/#pricing">Prezzi</a></li><li><a href="/it/mac/">Gratis per Mac</a></li></ul></div>
     <div><h4>Aiuto</h4><ul><li><a href="/it/help/">Guide per le caselle</a></li><li><a href="/it/#faq">Domande frequenti</a></li><li><a href="/it/technical/">Dettagli tecnici</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Segnala un problema</a></li></ul></div>
     <div><h4>Note legali</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Condizioni</a></li></ul></div>
   </div>
   <nav class="wrap langs" aria-label="Language" translate="no"><a href="/technical/" lang="en" hreflang="en" data-lang="en">English</a><a href="/de/technical/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/technical/" lang="es" hreflang="es" data-lang="es">Español</a><a href="/fr/technical/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/technical/" lang="it" hreflang="it" data-lang="it" aria-current="true">Italiano</a></nav>
 <script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
-  <div class="wrap legal"><span>S. Ventures Sàrl. Nessuna affiliazione con Anthropic, Google, Microsoft, Apple o altri provider di posta.</span><span>Le conversazioni e i mittenti degli esempi sono inventati.</span></div>
+  <div class="wrap legal"><span>Nessun legame con Anthropic, OpenAI, Google, Microsoft, Apple o altri provider di posta.</span><span>Le conversazioni e i mittenti degli esempi sono inventati.</span></div>
 </footer>
 </body>
 </html>

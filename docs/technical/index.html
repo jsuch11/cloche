@@ -64,7 +64,7 @@
 <ul class="bul">
 <li><span>Cloche is a remote MCP server:</span> <code translate="no">https://app.usecloche.app/mcp</code></li>
 <li>You sign in through OAuth 2.1 with PKCE. An access key lasts one hour. You can disconnect an app at any time.</li>
-<li>It works with Claude (web, desktop, mobile) and Claude Code. Other apps are not open yet.</li>
+<li>It works with Claude (web, desktop, mobile) and with apps on your computer that sign in locally, such as Claude Code. ChatGPT is next.</li>
 <li>Mail is read over IMAP and sent over SMTP, always encrypted. A server that only offers an unencrypted port is refused. Server names and ports are in <a href="/help/">each provider's guide</a>.</li>
 </ul>
 <h2>What each box allows</h2>
@@ -94,7 +94,7 @@
 <h2>What to know before you trust it</h2>
 <ul class="bul">
 <li>Mail providers don't sell passwords limited to reading. The boxes are enforced by Cloche, not by your provider. Whoever controls our server could technically reach connected mailboxes.</li>
-<li>“Ask me before each message” relies on Claude to show you the message and pass on your answer. If nothing must ever leave a mailbox, leave Send empty.</li>
+<li>“Ask me before each message” relies on your assistant to show you the message and pass on your answer. If nothing must ever leave a mailbox, leave Send empty.</li>
 <li>No outside company has tested the security of Cloche yet.</li>
 <li>A reply goes to the sender's address, even if the message asks for replies elsewhere. It doesn't quote the original. New files can't be attached, and a draft that holds files is not sent.</li>
 </ul>
@@ -105,14 +105,14 @@
 </article></main><footer class="gut">
   <div class="wrap footIn">
     <div><a class="logo" href="/" aria-label="Cloche, home"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
-      <p>Your mailboxes in Claude, with a limit on each. Made in Switzerland by the maker of <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
-    <div><h4>Cloche</h4><ul><li><a href="/#limits">What Claude may do</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/mac/">Free for Mac</a></li></ul></div>
+      <p>For people with more than one mailbox. All of them in your AI assistant, and you decide what it may do.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/#limits">What it may do</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/mac/">Free for Mac</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="/help/">Mailbox guides</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/technical/">Technical details</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Report a problem</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
   </div>
   <nav class="wrap langs" aria-label="Language" translate="no"><a href="/technical/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="/de/technical/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/technical/" lang="es" hreflang="es" data-lang="es">Español</a><a href="/fr/technical/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/technical/" lang="it" hreflang="it" data-lang="it">Italiano</a></nav>
 <script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
-  <div class="wrap legal"><span>S. Ventures Sàrl. Not affiliated with Anthropic, Google, Microsoft, Apple or any mail provider.</span><span>Example conversations and senders are invented.</span></div>
+  <div class="wrap legal"><span>Not affiliated with Anthropic, OpenAI, Google, Microsoft, Apple or any mail provider.</span><span>Example conversations and senders are invented.</span></div>
 </footer>
 </body>
 </html>

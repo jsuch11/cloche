@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(()=>{try{const h=["en","de","es","fr","it"],l=localStorage.getItem('cloche-lang')||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2)).find(x=>h.includes(x))||'en';if(l==='en'||!h.includes(l))return;const q=new URLSearchParams(location.search),r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname&&!q.has('ref'))q.set('ref',r);location.replace('/'+l+location.pathname+(q.size?'?'+q:'')+location.hash)}catch(e){}})()</script>
-<title>Cloche: all your mailboxes, together in Claude</title>
-<meta name="description" content="Connect Gmail, iCloud, Yahoo and your own domain to Claude, and ask one question across all of them. For each mailbox, you tick what Claude may do.">
+<title>Cloche: all your mailboxes in your AI assistant</title>
+<meta name="description" content="Connect Gmail, iCloud, Yahoo and your own domain to an AI assistant such as Claude, and ask one question across all of them. For each mailbox, you tick what it may do.">
 <meta name="theme-color" content="#ffc627">
-<meta property="og:title" content="Cloche: all your mailboxes, together in Claude">
-<meta property="og:description" content="Connect Gmail, iCloud, Yahoo and your own domain to Claude, and ask one question across all of them. For each mailbox, you tick what Claude may do.">
+<meta property="og:title" content="Cloche: all your mailboxes in your AI assistant">
+<meta property="og:description" content="Connect Gmail, iCloud, Yahoo and your own domain to an AI assistant such as Claude, and ask one question across all of them. For each mailbox, you tick what it may do.">
 <meta property="og:image" content="https://usecloche.app/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -76,8 +76,8 @@
     <span class="knob" aria-hidden="true"></span>
     <div class="dome">
       <div class="intro">
-        <h1 id="h1">All your mailboxes, together in&nbsp;Claude</h1>
-        <p>Gmail, iCloud, <span data-local>Yahoo</span>, the address of your business. Ask once, and Claude looks in all of them.</p>
+        <h1 id="h1">All your mailboxes, together in your AI&nbsp;assistant</h1>
+        <p>Gmail, iCloud, <span data-local>Yahoo</span>, the address of your business. Ask once, and your assistant looks in all of them.</p>
         <a class="btn ink big" href="#waitlist" data-fast-goal="waitlist_hero">Join the waitlist</a>
         <small>Not open yet. Planned from USD 9 a month. <a href="/mac/">Free on a Mac, read only</a></small>
       </div>
@@ -111,7 +111,7 @@
             </div>
           </div>
         </div>
-        <p class="made">An example with made-up names. It shows what Claude answers, not its exact screen.</p>
+        <p class="made">An example with made-up names. It shows what your assistant answers, not its exact screen.</p>
       </div>
     </div>
     <span class="plate" aria-hidden="true"></span>
@@ -145,20 +145,20 @@
       </li>
       <li>
         <div class="pic lvl" aria-hidden="true"><span class="sel">Read</span><span class="sel">Write drafts</span><span>Send</span></div>
-        <h3>Tick what Claude may do</h3>
+        <h3>Tick what it may do</h3>
         <p>For each mailbox. For example: only read your private mail, and write drafts for work.</p>
       </li>
       <li>
-        <div class="pic conn" aria-hidden="true"><svg><use href="#mark"/></svg><span class="link"></span><span class="fieldlike">Claude</span></div>
-        <h3>Connect Claude</h3>
-        <p>Copy one line into Claude's settings and sign in. It then works on your phone and your computer.</p>
+        <div class="pic conn" aria-hidden="true"><svg><use href="#mark"/></svg><span class="link"></span><span class="fieldlike">Your assistant</span></div>
+        <h3>Connect your assistant</h3>
+        <p>Copy one line into its settings and sign in. It works with Claude today. ChatGPT is next.</p>
       </li>
     </ol>
   </section>
 
   <section class="sec gut band" id="limits" aria-labelledby="h-lim">
     <div class="head">
-      <h2 id="h-lim">You tick what Claude may do</h2>
+      <h2 id="h-lim">You tick what your assistant may do</h2>
       <p>Each mailbox has its own boxes, and you can change them at any time. Try it here.</p>
     </div>
     <div class="ticks" id="ticks">
@@ -167,31 +167,31 @@
         <label><input type="checkbox" checked disabled><span><b>Read</b> Find and read your messages. Always on.</span></label>
         <label><input type="checkbox" data-may="draft" checked><span><b>Write drafts</b> You check them and send them yourself.</span></label>
         <label><input type="checkbox" data-may="send" checked><span><b>Send</b> Write, reply and forward in your name.</span></label>
-        <label class="under"><input type="checkbox" data-may="ask" checked><span><b>Ask me before each message</b> Claude shows it to you and waits for your yes.</span></label>
+        <label class="under"><input type="checkbox" data-may="ask" checked><span><b>Ask me before each message</b> You see it in the chat, and it waits for your yes.</span></label>
         <label><input type="checkbox" data-may="organise"><span><b>Organize</b> Archive, move to folders, add labels.</span></label>
         <label><input type="checkbox" data-may="trash"><span><b>Delete</b> Move messages to the trash.</span></label>
       </div>
       <ul class="then" aria-live="polite">
-        <li data-for="read"><p class="q">“What does Claire want?”</p><p data-yes>Claude reads her message and tells you.</p></li>
-        <li data-for="draft"><p class="q">“Prepare an answer.”</p><p data-yes>The answer waits in your Drafts.</p><p data-no hidden>Not allowed. Claude can only tell you what it would write.</p></li>
-        <li data-for="send"><p class="q">“Send it tomorrow at 8.”</p><p data-ask>Claude shows you the message. Once you say yes, it leaves tomorrow at 8.</p><p data-yes hidden>It leaves tomorrow at 8, without another question.</p><p data-no hidden>Not allowed. Nothing leaves this mailbox.</p></li>
+        <li data-for="read"><p class="q">“What does Claire want?”</p><p data-yes>It reads her message and tells you.</p></li>
+        <li data-for="draft"><p class="q">“Prepare an answer.”</p><p data-yes>The answer waits in your Drafts.</p><p data-no hidden>Not allowed. It can only tell you what it would write.</p></li>
+        <li data-for="send"><p class="q">“Send it tomorrow at 8.”</p><p data-ask>You see the message. Once you say yes, it leaves tomorrow at 8.</p><p data-yes hidden>It leaves tomorrow at 8, without another question.</p><p data-no hidden>Not allowed. Nothing leaves this mailbox.</p></li>
         <li data-for="organise" class="off"><p class="q">“Archive last month's newsletters.”</p><p data-yes hidden>They leave your inbox. You still find them in the archive.</p><p data-no>Not allowed. Your messages stay where they are.</p></li>
         <li data-for="trash" class="off"><p class="q">“Delete the ads.”</p><p data-yes hidden>They go to the trash. You can take them back until it is emptied.</p><p data-no>Not allowed. Nothing is deleted.</p></li>
       </ul>
     </div>
-    <p class="aside">Cloche checks the boxes at every request. If a box is empty, Claude can't do it, even if an email tells it to.</p>
+    <p class="aside">Cloche checks the boxes at every request. If a box is empty, your assistant can't do it, even if an email tells it to.</p>
   </section>
 
   <section class="sec gut band" id="safety" aria-labelledby="h-safe">
     <div class="split">
       <div>
         <h2 id="h-safe">What happens to your mail</h2>
-        <p class="lead">Cloche is made by Jérémy at S. Ventures Sàrl, a small company in Renens, Switzerland. You can write to me at <a href="mailto:hello@usecloche.app">hello@usecloche.app</a>.</p>
+        <p class="lead">A question about your mail or your data? Write to <a href="mailto:hello@usecloche.app">hello@usecloche.app</a>.</p>
       </div>
       <dl>
-        <div><dt>Your messages</dt><dd>Fetched when you ask Claude something. What Claude reads becomes part of your conversation with Anthropic. Cloche doesn't keep a lasting copy.</dd></div>
-        <div><dt>Your passwords</dt><dd>Stored encrypted. Claude never sees them. Some providers only have your normal password. If you used that one, change it when you leave.</dd></div>
-        <div><dt>Your history</dt><dd>You can see each action Claude took and in which mailbox. Subjects and contents aren't recorded.</dd></div>
+        <div><dt>Your messages</dt><dd>Fetched when you ask something. What your assistant reads becomes part of your conversation, at the company that makes it. Cloche doesn't keep a lasting copy.</dd></div>
+        <div><dt>Your passwords</dt><dd>Stored encrypted. Your assistant never sees them. Some providers only have your normal password. If you used that one, change it when you leave.</dd></div>
+        <div><dt>Your history</dt><dd>You can see each action taken and in which mailbox. Subjects and contents aren't recorded.</dd></div>
         <div><dt>The risk to know</dt><dd>Mail providers don't sell read-only passwords, so the limit is held by Cloche. If you'd rather not trust a server, use the free Mac version.</dd></div>
       </dl>
     </div>
@@ -230,14 +230,16 @@
     <div class="split">
       <h2 id="h-faq">Questions</h2>
       <div class="qa">
-        <details><summary>Claude already connects to Gmail. Why use Cloche?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>If all your mail is at Google, you may not need it: Claude can now connect several Google accounts itself. Cloche is for people who also have mail elsewhere, at iCloud, Infomaniak, GMX or on their own domain. It brings everything into the same conversation, and you choose what Claude may do in each mailbox.</p></details>
-        <details><summary>Do I need to pay for Claude?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not at the moment. Claude's free plan lets you add one service of your choice, and that can be Cloche. Anthropic can change this.</p></details>
+        <details><summary>Which assistants does it work with?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Claude today, on the web, on your computer and on your phone. ChatGPT is next. Cloche uses an open standard, so others can follow.</p></details>
+        <details><summary>My assistant already connects to Gmail. Why use Cloche?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>If all your mail is at Google, you may not need it. Cloche is for people who also have mail elsewhere, at iCloud, Infomaniak, GMX or on their own domain. It brings everything into the same conversation, and you choose what your assistant may do in each mailbox.</p></details>
+        <details><summary>Do I need a paid plan for my assistant?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not with Claude at the moment: its free plan lets you add one service of your choice, and that can be Cloche. This can change.</p></details>
         <details><summary>Does it work with Outlook?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not yet. Microsoft no longer accepts mail passwords, so Cloche first needs its official sign-in. It's next on the list.</p></details>
-        <details><summary>Can an email trick Claude into sending something?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It can try: some emails contain text written to mislead an AI. If “Send” is not ticked, nothing can leave, whatever the email says. If it is, keep “Ask me before each message” ticked and read what Claude shows you. For a mailbox that matters a lot, tick drafts only.</p></details>
+        <details><summary>Can an email trick my assistant into sending something?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It can try: some emails contain text written to mislead an AI. If “Send” is not ticked, nothing can leave, whatever the email says. If it is, keep “Ask me before each message” ticked and read what you are shown. For a mailbox that matters a lot, tick drafts only.</p></details>
         <details><summary>Can it answer in the same conversation, with my signature?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. The reply arrives under the message it answers, and you can save a signature for each mailbox. It doesn't repeat the older messages below. To send a file, it can forward a message that contains it.</p></details>
+        <details><summary>Can it write the way I do?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. For each mailbox, you describe how you write, or your assistant suggests it from messages you sent. You read the text and save it before it is used.</p></details>
         <details><summary>How do I stop using it?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Remove the mailbox in Cloche. You can also delete or change its password at your mail provider, and Cloche can then no longer open it.</p></details>
-        <details><summary>When does it open?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It's running now with a very small group. I'll invite people from the waitlist a few at a time. The first 7 days are free, and I write to you before the first payment.</p></details>
-        <details><summary>Is it made by Anthropic?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Cloche is independent. Claude is made by Anthropic.</p></details>
+        <details><summary>When does it open?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It's running now with a very small group. People from the waitlist are invited a few at a time. The first 7 days are free, and you get an email before the first payment.</p></details>
+        <details><summary>Is it made by Anthropic or OpenAI?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Cloche is independent. Claude is made by Anthropic, and ChatGPT by OpenAI.</p></details>
       </div>
     </div>
   </section>
@@ -245,9 +247,9 @@
   <section class="last gut" id="waitlist" aria-labelledby="h-wait">
     <div class="lastIn">
       <h2 id="h-wait">Join the waitlist</h2>
-      <p>I'll write to you when there's a place. No newsletter.</p>
-      <a class="btn ink big" href="mailto:hello@usecloche.app?subject=Cloche" data-fast-goal="waitlist_mail">Write to me</a>
-      <p class="note">Your email opens with my address, hello@usecloche.app. An empty message is enough.</p>
+      <p>You get an email when there's a place. No newsletter.</p>
+      <a class="btn ink big" href="mailto:hello@usecloche.app?subject=Cloche" data-fast-goal="waitlist_mail">Send an email</a>
+      <p class="note">Your mail app opens with the address hello@usecloche.app. An empty message is enough.</p>
     </div>
   </section>
 </main>
@@ -255,14 +257,14 @@
 <footer class="gut">
   <div class="wrap footIn">
     <div><a class="logo" href="/" aria-label="Cloche, home"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
-      <p>Your mailboxes in Claude, with a limit on each. Made in Switzerland by the maker of <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
-    <div><h4>Cloche</h4><ul><li><a href="/#limits">What Claude may do</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/mac/">Free for Mac</a></li></ul></div>
+      <p>For people with more than one mailbox. All of them in your AI assistant, and you decide what it may do.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/#limits">What it may do</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/mac/">Free for Mac</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="/help/">Mailbox guides</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/technical/">Technical details</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Report a problem</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
   </div>
   <nav class="wrap langs" aria-label="Language" translate="no"><a href="/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="/de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a><a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/" lang="it" hreflang="it" data-lang="it">Italiano</a></nav>
 <script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
-  <div class="wrap legal"><span>S. Ventures Sàrl. Not affiliated with Anthropic, Google, Microsoft, Apple or any mail provider.</span><span>Example conversations and senders are invented.</span></div>
+  <div class="wrap legal"><span>Not affiliated with Anthropic, OpenAI, Google, Microsoft, Apple or any mail provider.</span><span>Example conversations and senders are invented.</span></div>
 </footer>
 
 <div hidden>

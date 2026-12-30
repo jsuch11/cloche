@@ -63,7 +63,7 @@
 <ul class="bul">
 <li><span>Cloche ist ein Remote-MCP-Server:</span> <code translate="no">https://app.usecloche.app/mcp</code></li>
 <li>Die Anmeldung läuft über OAuth 2.1 mit PKCE. Ein Zugriffsschlüssel gilt eine Stunde. Sie können eine App jederzeit trennen.</li>
-<li>Funktioniert mit Claude (Web, Desktop, Handy) und Claude Code. Mit anderen Apps noch nicht.</li>
+<li>Funktioniert mit Claude (Web, Desktop, Handy) und mit Apps auf Ihrem Computer, die sich lokal anmelden, etwa Claude Code. ChatGPT kommt als Nächstes.</li>
 <li>Mails werden über IMAP gelesen und über SMTP gesendet, immer verschlüsselt. Ein Server, der nur einen unverschlüsselten Port anbietet, wird abgelehnt. Server und Ports stehen in <a href="/de/help/">der Anleitung zu jedem Anbieter</a>.</li>
 </ul>
 <h2>Was jedes Kästchen erlaubt</h2>
@@ -93,7 +93,7 @@
 <h2>Was Sie vorher wissen sollten</h2>
 <ul class="bul">
 <li>Mail-Anbieter bieten keine Passwörter, die nur das Lesen erlauben. Cloche setzt die Kästchen durch, nicht Ihr Anbieter. Wer unseren Server kontrolliert, könnte technisch auf verbundene Postfächer zugreifen.</li>
-<li>„Vor jeder Nachricht fragen“ verlässt sich darauf, dass Claude Ihnen die Nachricht zeigt und Ihre Antwort weitergibt. Wenn aus einem Postfach nie etwas rausgehen darf, lassen Sie „Senden“ leer.</li>
+<li>„Vor jeder Nachricht fragen“ verlässt sich darauf, dass Ihr Assistent Ihnen die Nachricht zeigt und Ihre Antwort weitergibt. Wenn aus einem Postfach nie etwas rausgehen darf, lassen Sie „Senden“ leer.</li>
 <li>Noch keine externe Firma hat die Sicherheit von Cloche getestet.</li>
 <li>Eine Antwort geht an die Adresse des Absenders, auch wenn die Nachricht eine andere Antwortadresse nennt. Das Original wird nicht zitiert. Neue Dateien können nicht angehängt werden, und ein Entwurf mit Dateien wird nicht gesendet.</li>
 </ul>
@@ -104,14 +104,14 @@
 </article></main><footer class="gut">
   <div class="wrap footIn">
     <div><a class="logo" href="/de/" aria-label="Cloche, Startseite"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
-      <p>Ihre Postfächer in Claude, jedes mit seiner Grenze. In der Schweiz gemacht, vom Entwickler von <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
-    <div><h4>Cloche</h4><ul><li><a href="/de/#limits">Was Claude darf</a></li><li><a href="/de/#pricing">Preise</a></li><li><a href="/de/mac/">Gratis für Mac</a></li></ul></div>
+      <p>Für alle, die mehr als ein Postfach haben. Alle in Ihrem KI-Assistenten, und Sie bestimmen, was er darf.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/de/#limits">Was er darf</a></li><li><a href="/de/#pricing">Preise</a></li><li><a href="/de/mac/">Gratis für Mac</a></li></ul></div>
     <div><h4>Hilfe</h4><ul><li><a href="/de/help/">Anleitungen</a></li><li><a href="/de/#faq">Häufige Fragen</a></li><li><a href="/de/technical/">Technische Details</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Problem melden</a></li></ul></div>
     <div><h4>Rechtliches</h4><ul><li><a href="/privacy/">Datenschutz</a></li><li><a href="/terms/">Nutzungsbedingungen</a></li></ul></div>
   </div>
   <nav class="wrap langs" aria-label="Language" translate="no"><a href="/technical/" lang="en" hreflang="en" data-lang="en">English</a><a href="/de/technical/" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="/es/technical/" lang="es" hreflang="es" data-lang="es">Español</a><a href="/fr/technical/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/technical/" lang="it" hreflang="it" data-lang="it">Italiano</a></nav>
 <script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
-  <div class="wrap legal"><span>S. Ventures Sàrl. Keine Verbindung zu Anthropic, Google, Microsoft, Apple oder einem E-Mail-Anbieter.</span><span>Unterhaltungen und Absender in den Beispielen sind erfunden.</span></div>
+  <div class="wrap legal"><span>Keine Verbindung zu Anthropic, OpenAI, Google, Microsoft, Apple oder einem E-Mail-Anbieter.</span><span>Unterhaltungen und Absender in den Beispielen sind erfunden.</span></div>
 </footer>
 </body>
 </html>
