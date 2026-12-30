@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(()=>{try{const h=["en","de","es","fr","it"],l=localStorage.getItem('cloche-lang')||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2)).find(x=>h.includes(x))||'en';if(l==='en'||!h.includes(l))return;const q=new URLSearchParams(location.search),r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname&&!q.has('ref'))q.set('ref',r);location.replace('/'+l+location.pathname+(q.size?'?'+q:'')+location.hash)}catch(e){}})()</script>
+<title>Cloche for Mac: let Claude read your mailboxes</title>
+<meta name="description" content="A free, open-source Claude Desktop extension that lets Claude search and read all your mailboxes. It can't send, reply, move or delete.">
+<meta name="theme-color" content="#ffc627">
+<meta property="og:title" content="Cloche for Mac: let Claude read your mailboxes">
+<meta property="og:description" content="A free, open-source Claude Desktop extension that lets Claude search and read all your mailboxes. It can't send, reply, move or delete.">
+<meta property="og:image" content="https://usecloche.app/share-mac.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://usecloche.app/mac/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://usecloche.app/mac/">
+<link rel="alternate" hreflang="en" href="https://usecloche.app/mac/">
+<link rel="alternate" hreflang="de" href="https://usecloche.app/de/mac/">
+<link rel="alternate" hreflang="es" href="https://usecloche.app/es/mac/">
+<link rel="alternate" hreflang="fr" href="https://usecloche.app/fr/mac/">
+<link rel="alternate" hreflang="it" href="https://usecloche.app/it/mac/">
+<link rel="alternate" hreflang="x-default" href="https://usecloche.app/mac/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cloche.css">
+<link rel="stylesheet" href="/home.css">
+<script>window.datafast=window.datafast||function(){(window.datafast.q=window.datafast.q||[]).push(arguments)};</script>
+<script defer data-website-id="dfid_AOhH1s3A1ulXo1EHSyVFe" data-domain="usecloche.app" src="https://datafa.st/js/script.cookieless.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="230" fill="#ffc627"/>
+      <circle cx="512" cy="196" r="54" fill="#0e1a2b"/>
+      <path d="M208 722V576a304 304 0 0 1 608 0v146" fill="none" stroke="#0e1a2b" stroke-width="72"/>
+      <path d="M302 722V576a210 210 0 0 1 420 0v146z" fill="#0e1a2b"/>
+      <path d="M318 578 512 696 706 578" fill="none" stroke="#ffc627" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 806h704" stroke="#0e1a2b" stroke-width="66" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6v1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><path d="M44 21H18l5-6a3 3 0 0 0-4.5-4L8 22a4 4 0 0 0-1 2.6V33a5 5 0 0 0 5 5h12a3 3 0 0 0 0-6h1a3 3 0 0 0 0-6h1a3 3 0 0 0 1-5.8M44 21a2.5 2.5 0 0 1 0 5H27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8.5 9 4.5 9-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9m-3 0v3m-3-3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+  </defs>
+</svg>
+
+
+<header class="nav gut">
+  <div class="navIn">
+    <a class="logo" href="/" aria-label="Cloche, home"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+    <nav class="navLinks" aria-label="Sections">
+      <a href="#install">Install</a>
+      <a href="#can">What it can do</a>
+      <a href="#know">Good to know</a>
+      <a href="#faq">Questions</a>
+      <a href="/">Phone and web</a>
+    </nav>
+    <a class="btn ink navCta" href="https://github.com/jsuch11/cloche/releases/latest/download/cloche.mcpb" data-fast-goal="download_nav">Download</a>
+  </div>
+</header>
+
+<main id="top" class="home">
+  <section class="hero gut" aria-labelledby="h1">
+    <span class="knob" aria-hidden="true"></span>
+    <div class="dome low">
+      <div class="intro">
+        <h1 id="h1">Let Claude read your mail, for free</h1>
+        <p>Cloche for Mac adds up to five mailboxes to Claude Desktop. Claude can search and read them. It can't send, move or delete.</p>
+        <a class="btn ink big" href="https://github.com/jsuch11/cloche/releases/latest/download/cloche.mcpb" data-fast-goal="download_hero"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+        <small>Version 0.1.1, open source. <a href="https://github.com/jsuch11/cloche">See the code</a></small>
+      </div>
+    </div>
+    <span class="plate" aria-hidden="true"></span>
+  </section>
+
+  <section class="sec gut" id="install" aria-labelledby="h-in">
+    <div class="head">
+      <h2 id="h-in">Install it in three steps</h2>
+      <p>You need a Mac and Claude Desktop. You don't need Terminal.</p>
+    </div>
+    <ol class="trio">
+      <li>
+        <div class="pic addr" aria-hidden="true"><span class="fieldlike">abcd efgh ijkl mnop</span><span class="tag">App password</span></div>
+        <h3>Get a password for Cloche</h3>
+        <p>Some providers let you create a separate one, others use your normal mailbox password. Open the guide for <a href="/help/gmail/">Gmail</a>, <a href="/help/icloud/">iCloud</a>, <a href="/help/infomaniak/">Infomaniak</a> or <a href="/help/">another provider</a>.</p>
+      </li>
+      <li>
+        <div class="pic conn" aria-hidden="true"><svg><use href="#mark"/></svg><span class="fieldlike">cloche.mcpb</span></div>
+        <h3>Download and double-click</h3>
+        <p>Claude Desktop opens and offers to install Cloche. It says “unverified” because the extension isn't signed yet. Click Install.</p>
+      </li>
+      <li>
+        <div class="pic addr" aria-hidden="true"><span class="fieldlike">anna@gmail.example</span><span class="fieldlike">••••••••••••</span></div>
+        <h3>Enter your mailboxes</h3>
+        <p>Type each address and its password. Then ask Claude: “Check my mail connections.”</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec gut band" id="can" aria-labelledby="h-can">
+    <div class="head">
+      <h2 id="h-can">What Claude can do</h2>
+      <p>The tools to send, move and delete mail are never loaded, so Claude can't use them.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col"><span class="sr">Action</span></th><th scope="col">Mac, free</th><th scope="col">Phone and web, planned</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Search all your mailboxes at once</th><td><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></td><td><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Read messages, conversations and attachments</th><td><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></td><td><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Save drafts and send, if you allow it</th><td class="no">no</td><td><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Work on your phone</th><td class="no">no</td><td><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Run without our server</th><td><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></td><td class="no">no</td></tr>
+          <tr class="never"><th scope="row">Move or delete mail</th><td colspan="2">Never</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aside">Reading a message doesn't mark it as read. <a href="/#pricing">See the phone and web version</a></p>
+  </section>
+
+  <section class="sec gut" id="know" aria-labelledby="h-know">
+    <div class="split">
+      <div>
+        <h2 id="h-know">Good to know first</h2>
+        <p class="lead">Cloche connects directly from your Mac to your mail provider. We receive nothing.</p>
+      </div>
+      <dl>
+        <div><dt>What Claude reads</dt><dd>It goes to Anthropic as part of your conversation, like anything you paste there.</dd></div>
+        <div><dt>On your Mac</dt><dd>Your passwords are kept in the Keychain. Version 0.1.1 also keeps a local copy of mail to make searches faster.</dd></div>
+        <div><dt>The password</dt><dd>Providers don't offer read-only passwords. The one you give Cloche could send or delete mail in another program, so use it only here.</dd></div>
+        <div><dt>Other tools</dt><dd>Cloche can also add a calendar event or a reminder, copy a verification code and show a notification. You can switch these off in Claude's settings.</dd></div>
+        <div><dt>Not supported</dt><dd>Outlook, Hotmail, Microsoft 365 and Proton Mail. There is no Windows version yet.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec gut band" id="faq" aria-labelledby="h-faq">
+    <div class="split">
+      <h2 id="h-faq">Questions</h2>
+      <div class="qa">
+        <details><summary>Is it really free?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. The code is public under the MIT license, and there is no account to create. The version for phone and web will be paid.</p></details>
+        <details><summary>Does Claude read my mail in the background?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Cloche fetches mail when you ask Claude a question that needs it.</p></details>
+        <details><summary>Does my address work?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Gmail, iCloud, Infomaniak, Yahoo, Fastmail, GMX and many others do. For an unfamiliar domain, Cloche looks up the mail servers in Mozilla's public directory and sends only the domain name.</p></details>
+        <details><summary>Can I add a mailbox later?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, up to five. In Claude Desktop, open Settings, Desktop app, Extensions, Cloche, and fill in the next account.</p></details>
+        <details><summary>How do I remove it?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>In Claude Desktop, open Settings, Desktop app, Extensions, Cloche and click Uninstall. Then delete the passwords you made for it, and the folder ~/Library/Application Support/Cloche, which holds the local copy of your mail.</p></details>
+        <details><summary>What is it built on?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>On email-mcp, an open-source mail engine by codefuturist, included without changes (LGPL-3.0). Cloche finds your mail servers and starts it in read-only mode.</p></details>
+        <details><summary>Y a-t-il un guide en français ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui : <a href="https://github.com/jsuch11/cloche/blob/main/README.fr.md">le guide complet est sur GitHub</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="last gut" aria-labelledby="h-get">
+    <div class="lastIn">
+      <h2 id="h-get">Try it with one mailbox</h2>
+      <p>Something doesn't work? <a href="https://github.com/jsuch11/cloche/issues">Tell me on GitHub</a> or write to <a href="mailto:hello@usecloche.app">hello@usecloche.app</a>.</p>
+      <a class="btn ink big" href="https://github.com/jsuch11/cloche/releases/latest/download/cloche.mcpb" data-fast-goal="download_bottom">Download for Mac</a>
+    </div>
+  </section>
+</main>
+
+<footer class="gut">
+  <div class="wrap footIn">
+    <div><a class="logo" href="/" aria-label="Cloche, home"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+      <p>Your mailboxes in Claude, with a limit on each. Made in Switzerland by the maker of <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/#limits">What Claude may do</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/mac/">Free for Mac</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="/help/">Mailbox guides</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/technical/">Technical details</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Report a problem</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+  </div>
+  <nav class="wrap langs" aria-label="Language" translate="no"><a href="/mac/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="/de/mac/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/mac/" lang="es" hreflang="es" data-lang="es">Español</a><a href="/fr/mac/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/mac/" lang="it" hreflang="it" data-lang="it">Italiano</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
+  <div class="wrap legal"><span>S. Ventures Sàrl. Not affiliated with Anthropic, Google, Microsoft, Apple or any mail provider.</span><span>Example conversations and senders are invented.</span></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cloche: todas tus cuentas de correo, juntas en Claude</title>
+<meta name="description" content="Conecta Gmail, iCloud, Yahoo y tu propio dominio con Claude, y haz una sola pregunta para todas tus cuentas. En cada una marcas lo que puede hacer Claude.">
+<meta name="theme-color" content="#ffc627">
+<meta property="og:title" content="Cloche: todas tus cuentas de correo, juntas en Claude">
+<meta property="og:description" content="Conecta Gmail, iCloud, Yahoo y tu propio dominio con Claude, y haz una sola pregunta para todas tus cuentas. En cada una marcas lo que puede hacer Claude.">
+<meta property="og:image" content="https://usecloche.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://usecloche.app/es/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://usecloche.app/es/">
+<link rel="alternate" hreflang="en" href="https://usecloche.app/">
+<link rel="alternate" hreflang="de" href="https://usecloche.app/de/">
+<link rel="alternate" hreflang="es" href="https://usecloche.app/es/">
+<link rel="alternate" hreflang="fr" href="https://usecloche.app/fr/">
+<link rel="alternate" hreflang="it" href="https://usecloche.app/it/">
+<link rel="alternate" hreflang="x-default" href="https://usecloche.app/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cloche.css">
+<link rel="stylesheet" href="/home.css">
+<script>window.datafast=window.datafast||function(){(window.datafast.q=window.datafast.q||[]).push(arguments)};</script>
+<script defer data-website-id="dfid_AOhH1s3A1ulXo1EHSyVFe" data-domain="usecloche.app" src="https://datafa.st/js/script.cookieless.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="230" fill="#ffc627"/>
+      <circle cx="512" cy="196" r="54" fill="#0e1a2b"/>
+      <path d="M208 722V576a304 304 0 0 1 608 0v146" fill="none" stroke="#0e1a2b" stroke-width="72"/>
+      <path d="M302 722V576a210 210 0 0 1 420 0v146z" fill="#0e1a2b"/>
+      <path d="M318 578 512 696 706 578" fill="none" stroke="#ffc627" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 806h704" stroke="#0e1a2b" stroke-width="66" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6v1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><path d="M44 21H18l5-6a3 3 0 0 0-4.5-4L8 22a4 4 0 0 0-1 2.6V33a5 5 0 0 0 5 5h12a3 3 0 0 0 0-6h1a3 3 0 0 0 0-6h1a3 3 0 0 0 1-5.8M44 21a2.5 2.5 0 0 1 0 5H27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8.5 9 4.5 9-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9m-3 0v3m-3-3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+  </defs>
+</svg>
+
+
+<header class="nav gut">
+  <div class="navIn">
+    <a class="logo" href="#top" aria-label="Cloche, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+    <nav class="navLinks" aria-label="Secciones">
+      <a href="#how">Cómo funciona</a>
+      <a href="#limits">Tú decides</a>
+      <a href="#pricing">Precios</a>
+      <a href="#faq">Preguntas</a>
+      <a href="/es/mac/">Gratis para Mac</a>
+    </nav>
+    <a class="btn ink navCta" href="#waitlist" data-fast-goal="waitlist_nav">Únete a la lista de espera</a>
+  </div>
+</header>
+
+<main id="top" class="home">
+  <section class="hero gut" aria-labelledby="h1">
+    <span class="knob" aria-hidden="true"></span>
+    <div class="dome">
+      <div class="intro">
+        <h1 id="h1">Todas tus cuentas de correo, juntas en&nbsp;Claude</h1>
+        <p>Gmail, iCloud, <span data-local>Yahoo</span>, la dirección de tu empresa. Preguntas una vez y Claude busca en todas.</p>
+        <a class="btn ink big" href="#waitlist" data-fast-goal="waitlist_hero">Únete a la lista de espera</a>
+        <small>Aún no está abierto. Precio previsto: desde USD 9 al mes. <a href="/es/mac/">Gratis en Mac, solo lectura</a></small>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="asked" role="group" aria-label="Elige un ejemplo">
+          <button type="button" aria-pressed="true" data-ask="0">Buscar facturas</button>
+          <button type="button" aria-pressed="false" data-ask="1">Preparar una respuesta</button>
+          <button type="button" aria-pressed="false" data-ask="2">Ponerme al día</button>
+        </div>
+        <div class="panes">
+          <div class="boxes">
+            <h2>Tus cuentas de correo</h2>
+            <ul>
+              <li class="g on"><i aria-hidden="true"></i><span translate="no"><b>Gmail</b>anna@gmail.example</span><em>Solo lectura</em></li>
+              <li class="w on"><i aria-hidden="true"></i><span><b>Trabajo</b> anna@work.example</span><em>Borradores</em></li>
+              <li class="k on"><i aria-hidden="true"></i><span translate="no"><b data-local>Yahoo</b>anna@shop.example</span><em>Enviar</em></li>
+              <li class="c on"><i aria-hidden="true"></i><span translate="no"><b>iCloud</b>anna@icloud.example</span><em>Solo lectura</em></li>
+            </ul>
+          </div>
+          <div class="chat" aria-live="polite">
+            <p class="you" id="ask">Busca las facturas que recibí en diciembre y súmalas.</p>
+            <div class="reply" id="reply">
+              <p>Encontré 4 facturas en 3 de tus cuentas de correo. En total suman <span data-cur>USD</span> 1284.</p>
+              <ul>
+                <li class="w"><i></i><span>Atelier Lumen, lámparas para la tienda</span><b><span data-cur>USD</span> 640</b></li>
+                <li class="w"><i></i><span>Print Bureau, tarjetas de visita</span><b><span data-cur>USD</span> 184</b></li>
+                <li class="g"><i></i><span>Factura del teléfono</span><b><span data-cur>USD</span> 79</b></li>
+                <li class="k"><i></i><span>Contable, cuarto trimestre</span><b><span data-cur>USD</span> 381</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="made">Ejemplo con nombres inventados. Muestra lo que responde Claude, no su pantalla exacta.</p>
+      </div>
+    </div>
+    <span class="plate" aria-hidden="true"></span>
+  </section>
+
+  <section class="sec gut" id="providers" aria-labelledby="h-prov">
+    <div class="head">
+      <h2 id="h-prov">¿Funciona con mi dirección?</h2>
+    </div>
+    <div class="check">
+      <label class="sr" for="q">Tu dirección o proveedor</label>
+      <input id="q" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="name@example.com" aria-describedby="qn">
+      <small id="qn">Se comprueba en esta misma página. Lo que escribes no se envía a ningún sitio.</small>
+      <div class="found" id="found" aria-live="polite">
+        <ul id="works" translate="no"><li><a href="/es/help/gmail/">Gmail</a></li><li><a href="/es/help/icloud/">iCloud</a></li><li><a href="/es/help/yahoo/">Yahoo</a></li><li><a href="/es/help/google-workspace/">Google Workspace</a></li><li><a href="/es/help/fastmail/">Fastmail</a></li><li><a href="/es/help/zoho/">Zoho</a></li><li><a href="/es/help/gmx/">GMX</a></li></ul>
+        <p>Estos funcionan, y muchos más. Outlook y Microsoft 365, todavía no. <a href="/es/help/">Ver los 54</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut" id="how" aria-labelledby="h-how">
+    <div class="head">
+      <h2 id="h-how">Se configura una sola vez</h2>
+      <p>Se tarda unos diez minutos. No hay que instalar nada.</p>
+    </div>
+    <ol class="trio">
+      <li>
+        <div class="pic addr" aria-hidden="true"><span class="fieldlike">anna@gmail.example</span><span class="tag">Añadir cuenta</span></div>
+        <h3>Añade tus cuentas de correo</h3>
+        <p>Escribe cada dirección y su contraseña. Gmail, iCloud, Yahoo e Infomaniak te permiten crear una aparte para Cloche, y te mostramos dónde.</p>
+      </li>
+      <li>
+        <div class="pic lvl" aria-hidden="true"><span class="sel">Leer</span><span class="sel">Escribir borradores</span><span>Enviar</span></div>
+        <h3>Marca lo que puede hacer Claude</h3>
+        <p>En cada cuenta. Por ejemplo: solo leer tu correo privado, y escribir borradores para el trabajo.</p>
+      </li>
+      <li>
+        <div class="pic conn" aria-hidden="true"><svg><use href="#mark"/></svg><span class="link"></span><span class="fieldlike">Claude</span></div>
+        <h3>Conecta Claude</h3>
+        <p>Copia una línea en los ajustes de Claude e inicia sesión. Después funciona en tu teléfono y en tu ordenador.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec gut band" id="limits" aria-labelledby="h-lim">
+    <div class="head">
+      <h2 id="h-lim">Tú marcas lo que puede hacer Claude</h2>
+      <p>Cada cuenta tiene sus propias casillas, y puedes cambiarlas cuando quieras. Pruébalo aquí.</p>
+    </div>
+    <div class="ticks" id="ticks">
+      <div class="card">
+        <p class="box" translate="no"><i class="w" aria-hidden="true"></i>anna@work.example</p>
+        <label><input type="checkbox" checked disabled><span><b>Leer</b> Encontrar y leer tus mensajes. Siempre activado.</span></label>
+        <label><input type="checkbox" data-may="draft" checked><span><b>Escribir borradores</b> Los revisas y los envías tú.</span></label>
+        <label><input type="checkbox" data-may="send" checked><span><b>Enviar</b> Escribir, responder y reenviar en tu nombre.</span></label>
+        <label class="under"><input type="checkbox" data-may="ask" checked><span><b>Preguntarme antes de cada mensaje</b> Claude te lo enseña y espera tu sí.</span></label>
+        <label><input type="checkbox" data-may="organise"><span><b>Ordenar</b> Archivar, mover a carpetas, añadir etiquetas.</span></label>
+        <label><input type="checkbox" data-may="trash"><span><b>Eliminar</b> Mover mensajes a la papelera.</span></label>
+      </div>
+      <ul class="then" aria-live="polite">
+        <li data-for="read"><p class="q">«¿Qué quiere Claire?»</p><p data-yes>Claude lee su mensaje y te lo cuenta.</p></li>
+        <li data-for="draft"><p class="q">«Prepara una respuesta.»</p><p data-yes>La respuesta te espera en tus borradores.</p><p data-no hidden>No permitido. Claude solo puede decirte lo que escribiría.</p></li>
+        <li data-for="send"><p class="q">«Envíala mañana a las 8.»</p><p data-ask>Claude te enseña el mensaje. Si dices que sí, sale mañana a las 8.</p><p data-yes hidden>Sale mañana a las 8, sin más preguntas.</p><p data-no hidden>No permitido. De esta cuenta no sale nada.</p></li>
+        <li data-for="organise" class="off"><p class="q">«Archiva los boletines del mes pasado.»</p><p data-yes hidden>Salen de tu bandeja de entrada. Los encuentras en el archivo.</p><p data-no>No permitido. Tus mensajes se quedan donde están.</p></li>
+        <li data-for="trash" class="off"><p class="q">«Elimina la publicidad.»</p><p data-yes hidden>Va a la papelera. Puedes recuperarla hasta que se vacíe.</p><p data-no>No permitido. No se elimina nada.</p></li>
+      </ul>
+    </div>
+    <p class="aside">Cloche comprueba las casillas en cada petición. Si una está vacía, Claude no puede hacerlo, aunque un correo se lo ordene.</p>
+  </section>
+
+  <section class="sec gut band" id="safety" aria-labelledby="h-safe">
+    <div class="split">
+      <div>
+        <h2 id="h-safe">Qué pasa con tu correo</h2>
+        <p class="lead">Cloche lo hace Jérémy en S. Ventures Sàrl, una pequeña empresa de Renens, Suiza. Puedes escribirme a <a href="mailto:hello@usecloche.app">hello@usecloche.app</a>.</p>
+      </div>
+      <dl>
+        <div><dt>Tus mensajes</dt><dd>Se consultan cuando le preguntas algo a Claude. Lo que Claude lee pasa a formar parte de tu conversación con Anthropic. Cloche no guarda una copia permanente.</dd></div>
+        <div><dt>Tus contraseñas</dt><dd>Se guardan cifradas. Claude nunca las ve. Con algunos proveedores solo existe tu contraseña habitual. Si usaste esa, cámbiala cuando dejes Cloche.</dd></div>
+        <div><dt>Tu historial</dt><dd>Puedes ver cada acción que hizo Claude y en qué cuenta de correo. No se registran ni los asuntos ni el contenido.</dd></div>
+        <div><dt>El riesgo que debes conocer</dt><dd>Los proveedores de correo no ofrecen contraseñas de solo lectura, así que es Cloche quien aplica el límite. Si prefieres no confiar en un servidor, usa la versión gratuita para Mac.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec gut" id="pricing" aria-labelledby="h-price">
+    <div class="head">
+      <h2 id="h-price">Precios</h2>
+      <p>Cloche aún no está abierto a todo el mundo, así que hoy nadie paga. Estos son los precios previstos.</p>
+    </div>
+    <div class="plans">
+      <div class="plan main">
+        <h3>Personal</h3>
+        <p class="price"><b>USD 9</b> al mes</p>
+        <p class="year">o USD 90 al año, dos meses menos que pagar</p>
+        <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hasta 5 cuentas de correo</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Teléfono, equipo y web</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Leer, preparar, enviar, programar, ordenar</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>7 días gratis: se pide una tarjeta y no pagas nada si cancelas antes de que terminen</li></ul>
+        <a class="btn ink" href="#waitlist" data-fast-goal="waitlist_personal">Únete a la lista de espera</a>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <p class="price"><b>USD 19</b> al mes</p>
+        <p class="year">o USD 190 al año, dos meses menos que pagar</p>
+        <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hasta 50 cuentas de correo</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Todo lo que incluye Personal</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Para una persona con muchas direcciones</li></ul>
+        <a class="btn line" href="#waitlist" data-fast-goal="waitlist_pro">Únete a la lista de espera</a>
+      </div>
+      <div class="plan">
+        <h3>Para Mac</h3>
+        <p class="price"><b>Gratis</b></p>
+        <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hasta 5 cuentas de correo, solo lectura</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Funciona en tu Mac, sin nuestro servidor</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Solo funciona en Claude Desktop</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Código abierto, ya disponible</li></ul>
+        <a class="btn line" href="/es/mac/" data-fast-goal="mac_pricing">Obtener la versión para Mac</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut band" id="faq" aria-labelledby="h-faq">
+    <div class="split">
+      <h2 id="h-faq">Preguntas</h2>
+      <div class="qa">
+        <details><summary>Claude ya se conecta a Gmail. ¿Para qué usar Cloche?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Si todo tu correo está en Google, quizá no lo necesites: Claude ya puede conectar por sí mismo varias cuentas de Google. Cloche es para quienes también tienen correo en otros sitios, en iCloud, Infomaniak, GMX o en su propio dominio. Lo reúne todo en la misma conversación, y tú eliges qué puede hacer Claude en cada cuenta.</p></details>
+        <details><summary>¿Tengo que pagar por Claude?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Por ahora no. El plan gratuito de Claude permite añadir un servicio a tu elección, y puede ser Cloche. Anthropic puede cambiarlo.</p></details>
+        <details><summary>¿Funciona con Outlook?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Todavía no. Microsoft ya no acepta contraseñas para el correo, así que Cloche necesita primero su inicio de sesión oficial. Es lo siguiente en la lista.</p></details>
+        <details><summary>¿Puede un correo engañar a Claude para que envíe algo?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Puede intentarlo: algunos correos contienen texto escrito para engañar a una IA. Si «Enviar» no está marcado, no puede salir nada, diga lo que diga el correo. Si lo está, deja marcado «Preguntarme antes de cada mensaje» y lee lo que Claude te enseña. En una cuenta muy importante, marca solo los borradores.</p></details>
+        <details><summary>¿Puede responder en la misma conversación, con mi firma?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sí. La respuesta llega debajo del mensaje al que contesta, y puedes guardar una firma para cada cuenta. No repite debajo los mensajes anteriores. Para enviar un archivo, puede reenviar un mensaje que lo contenga.</p></details>
+        <details><summary>¿Cómo dejo de usarlo?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Quita la cuenta de correo en Cloche. También puedes eliminar o cambiar su contraseña en tu proveedor de correo, y Cloche ya no podrá abrirla.</p></details>
+        <details><summary>¿Cuándo abre?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ya funciona con un grupo muy pequeño. Iré invitando poco a poco a las personas de la lista de espera. Los primeros 7 días son gratis y te escribo antes del primer pago.</p></details>
+        <details><summary>¿Lo hace Anthropic?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Cloche es independiente. Claude es de Anthropic.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="last gut" id="waitlist" aria-labelledby="h-wait">
+    <div class="lastIn">
+      <h2 id="h-wait">Únete a la lista de espera</h2>
+      <p>Te escribiré cuando haya un lugar para ti. Sin boletines.</p>
+      <a class="btn ink big" href="mailto:hello@usecloche.app?subject=Cloche" data-fast-goal="waitlist_mail">Escríbeme</a>
+      <p class="note">Se abre tu correo con mi dirección, hello@usecloche.app. Basta un mensaje vacío.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="gut">
+  <div class="wrap footIn">
+    <div><a class="logo" href="/es/" aria-label="Cloche, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+      <p>Tus cuentas de correo en Claude, con un límite para cada una. Hecho en Suiza por el creador de <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/es/#limits">Qué puede hacer Claude</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/es/mac/">Gratis para Mac</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="/es/help/">Guías por proveedor</a></li><li><a href="/es/#faq">Preguntas frecuentes</a></li><li><a href="/es/technical/">Detalles técnicos</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Informar de un problema</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacidad</a></li><li><a href="/terms/">Condiciones</a></li></ul></div>
+  </div>
+  <nav class="wrap langs" aria-label="Language" translate="no"><a href="/" lang="en" hreflang="en" data-lang="en">English</a><a href="/de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/" lang="es" hreflang="es" data-lang="es" aria-current="true">Español</a><a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/" lang="it" hreflang="it" data-lang="it">Italiano</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
+  <div class="wrap legal"><span>S. Ventures Sàrl. Sin relación con Anthropic, Google, Microsoft, Apple ni ningún proveedor de correo.</span><span>Las conversaciones y los remitentes de los ejemplos son inventados.</span></div>
+</footer>
+
+<div hidden>
+  <div data-talk="w"><p class="q">¿Qué me pidió mi contable? Prepara la respuesta.</p><div class="r"><p>Necesita tu extracto bancario de diciembre antes del viernes. Escribí una respuesta y la guardé en los borradores de tu correo del trabajo.</p><div class="draft"><small>Borrador, sin enviar</small><p>Hola, Claire: aquí tienes el extracto de diciembre. Dime si falta algo. Anna</p></div></div></div>
+  <div data-talk="gwkc"><p class="q">¿Qué me he perdido desde el viernes?</p><div class="r"><p>Hay tres cosas que esperan respuesta.</p><ul><li class="k"><i></i><span>Marc pregunta si la tienda abre el sábado</span></li><li class="w"><i></i><span>Atelier Lumen pasó la entrega al martes</span></li><li class="c"><i></i><span>La escuela necesita que devuelvas el formulario de la excursión</span></li></ul></div></div>
+  <p data-say="steps">Ver los pasos</p><p data-say="why">Ver por qué</p><p data-say="every">Ver todos los proveedores</p>
+  <p data-say="maybe">Probablemente, pero no podemos saberlo solo por la dirección.</p>
+  <p data-say="own">Si tienes dominio propio, lo que cuenta es la empresa que aloja tu correo. Escribe su nombre, por ejemplo “Infomaniak” o “Google Workspace”.</p>
+  <p data-say="preview">Vista previa: la lista de espera aún no está conectada. No se ha guardado nada.</p>
+  <p data-say="sending">Enviando…</p><p data-say="joined">Abre tu correo y haz clic en el enlace para confirmar. ¿No ha llegado nada? Mira en la carpeta de spam.</p>
+  <p data-say="failed">No se pudo enviar y no se guardó nada. Revisa tu conexión e inténtalo de nuevo.</p>
+</div>
+
+<script type="application/json" id="near">{"zones":{"Europe/Zurich":"ch","Europe/Berlin":"de","Europe/Vienna":"at","Europe/Paris":"fr","Europe/Rome":"it","Europe/London":"uk","Europe/Warsaw":"pl","Europe/Prague":"cz","Europe/Brussels":"be","Europe/Amsterdam":"nl","Asia/Seoul":"kr","America/Sao_Paulo":"br","America/Bahia":"br","America/Fortaleza":"br","America/Recife":"br","America/Manaus":"br","America/New_York":"us","America/Detroit":"us","America/Chicago":"us","America/Denver":"us","America/Boise":"us","America/Phoenix":"us","America/Los_Angeles":"us","America/Anchorage":"us","Pacific/Honolulu":"us"},"lands":{"ch":{"cur":"CHF","name":"Infomaniak","html":"\u003cli>\u003ca href=\"/es/help/infomaniak/\">Infomaniak\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/swisscom/\">Swisscom\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/hostpoint/\">Hostpoint\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmx/\">GMX\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>"},"de":{"cur":"EUR","name":"GMX","html":"\u003cli>\u003ca href=\"/es/help/gmx/\">GMX\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/webde/\">WEB.DE\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/t-online/\">T-Online\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/ionos/\">IONOS\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/strato/\">STRATO\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>"},"at":{"cur":"EUR","name":"GMX","html":"\u003cli>\u003ca href=\"/es/help/gmx/\">GMX\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/ionos/\">IONOS\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>"},"fr":{"cur":"EUR","name":"Orange","html":"\u003cli>\u003ca href=\"/es/help/orange-fr/\">Orange\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/free/\">Free\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/laposte/\">La Poste\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/sfr/\">SFR\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/ovh/\">OVHcloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>"},"it":{"cur":"EUR","name":"Libero","html":"\u003cli>\u003ca href=\"/es/help/libero/\">Libero\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/aruba/\">Aruba\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>"},"uk":{"cur":"GBP","name":"BT","html":"\u003cli>\u003ca href=\"/es/help/bt/\">BT\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/sky/\">Sky\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/virgin-media/\">Virgin Media\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>"},"pl":{"cur":"USD","name":"WP","html":"\u003cli>\u003ca href=\"/es/help/wp-pl/\">WP\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/onet/\">Onet\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>"},"cz":{"cur":"USD","name":"Seznam","html":"\u003cli>\u003ca href=\"/es/help/seznam/\">Seznam\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/zoho/\">Zoho\u003c/a>\u003c/li>"},"be":{"cur":"EUR","name":"Telenet","html":"\u003cli>\u003ca href=\"/es/help/telenet/\">Telenet\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/zoho/\">Zoho\u003c/a>\u003c/li>"},"nl":{"cur":"EUR","name":"KPN","html":"\u003cli>\u003ca href=\"/es/help/kpn/\">KPN\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/ziggo/\">Ziggo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>"},"us":{"cur":"USD","name":"Yahoo","html":"\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/aol/\">AOL\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/xfinity/\">Xfinity\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/att/\">AT&amp;T\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>"},"br":{"cur":"USD","name":"UOL","html":"\u003cli>\u003ca href=\"/es/help/uol/\">UOL\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/zoho/\">Zoho\u003c/a>\u003c/li>"},"au":{"cur":"USD","name":"Telstra","html":"\u003cli>\u003ca href=\"/es/help/telstra/\">Telstra\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/optus/\">Optus\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>"},"kr":{"cur":"USD","name":"Naver","html":"\u003cli>\u003ca href=\"/es/help/naver/\">Naver\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/gmail/\">Gmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/icloud/\">iCloud\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/yahoo/\">Yahoo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/google-workspace/\">Google Workspace\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/fastmail/\">Fastmail\u003c/a>\u003c/li>\u003cli>\u003ca href=\"/es/help/zoho/\">Zoho\u003c/a>\u003c/li>"}}}</script>
+<script type="application/json" id="pdata">[{"i":"gmail","n":"Gmail","d":["gmail.com","googlemail.com"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"google-workspace","n":"Google Workspace","d":[],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"outlook","n":"Outlook.com y Hotmail","d":["outlook.*","hotmail.*","live.*","msn.com"],"ok":false,"h":"Todavía no: requiere iniciar sesión con Microsoft","t":"El servidor de correo de Microsoft rechaza todas las contraseñas. Cloche necesitará “Sign in with Microsoft” (iniciar sesión con Microsoft), que aún no está disponible."},{"i":"microsoft-365","n":"Microsoft 365","d":["*.onmicrosoft.com"],"ok":false,"h":"Todavía no: requiere iniciar sesión con Microsoft","t":"El servidor de correo de Microsoft rechaza todas las contraseñas. Cloche necesitará “Sign in with Microsoft” (iniciar sesión con Microsoft), que aún no está disponible."},{"i":"icloud","n":"iCloud Mail","d":["icloud.com","me.com","mac.com"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"yahoo","n":"Yahoo Mail","d":["yahoo.*","ymail.com","rocketmail.com"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"infomaniak","n":"Infomaniak","d":["ik.me","etik.com","ikmail.com"],"ok":true,"h":"Funciona con una contraseña de dispositivo","t":"Creas una contraseña aparte para Cloche en la propia cuenta de correo. No tienes que darle tu contraseña principal."},{"i":"fastmail","n":"Fastmail","d":["fastmail.com","fastmail.fm"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"zoho","n":"Zoho Mail","d":["zoho.com","zohomail.com","zoho.eu","zohomail.eu"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"gmx","n":"GMX","d":["gmx.*"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"webde","n":"WEB.DE","d":["web.de"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"swisscom","n":"Swisscom (Bluewin)","d":["bluewin.ch"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"proton","n":"Proton Mail","d":["proton.me","protonmail.com","protonmail.ch","pm.me"],"ok":false,"h":"No compatible","t":"Este proveedor cifra el correo de forma que solo sus propios programas pueden leerlo. Necesita su programa Bridge en funcionamiento en tu equipo."},{"i":"aol","n":"AOL Mail","d":["aol.com","aim.com"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"mailcom","n":"mail.com","d":["mail.com","email.com"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"posteo","n":"Posteo","d":["posteo.*"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"mailbox-org","n":"mailbox.org","d":["mailbox.org"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"t-online","n":"T-Online (Telekom)","d":["t-online.de","magenta.de"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"hostpoint","n":"Hostpoint","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"ovh","n":"OVHcloud","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"ionos","n":"IONOS","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"gandi","n":"Gandi","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"hostinger","n":"Hostinger","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"namecheap","n":"Namecheap Private Email","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"orange-fr","n":"Orange (France)","d":["orange.fr","wanadoo.fr"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"laposte","n":"La Poste","d":["laposte.net"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"free","n":"Free","d":["free.fr"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"sfr","n":"SFR","d":["sfr.fr","neuf.fr"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"libero","n":"Libero","d":["libero.it","iol.it","inwind.it","blu.it","giallo.it"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"virgin-media","n":"Virgin Media","d":["virginmedia.com","blueyonder.co.uk","ntlworld.com","virgin.net"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"xfinity","n":"Xfinity (Comcast)","d":["comcast.net"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"att","n":"AT&T Mail","d":["att.net","sbcglobal.net","bellsouth.net"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"wp-pl","n":"WP Poczta","d":["wp.pl"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"seznam","n":"Seznam","d":["seznam.cz","email.cz","post.cz","spoluzaci.cz"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"naver","n":"Naver","d":["naver.com"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"godaddy","n":"GoDaddy Workspace Email","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"rackspace","n":"Rackspace Email","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"titan","n":"Titan","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"strato","n":"STRATO","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"aruba","n":"Aruba","d":["aruba.it"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"migadu","n":"Migadu","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"purelymail","n":"Purelymail","d":["purelymail.com"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"runbox","n":"Runbox","d":["runbox.com"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"mailfence","n":"Mailfence","d":["mailfence.com"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"startmail","n":"StartMail","d":["startmail.com"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"dreamhost","n":"DreamHost","d":[],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"bouygues","n":"Bouygues (Bbox)","d":["bbox.fr"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"freenet","n":"freenet Mail","d":["freenet.de"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"telenet","n":"Telenet","d":["telenet.be"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"kpn","n":"KPN","d":["kpnmail.nl","planet.nl","hetnet.nl"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"ziggo","n":"Ziggo","d":["ziggo.nl"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"bt","n":"BT Email","d":["btinternet.com","btopenworld.com"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"sky","n":"Sky","d":["sky.com"],"ok":true,"h":"Funciona con una contraseña de aplicación","t":"Creas una contraseña aparte para Cloche en la configuración de tu cuenta. No tienes que darle tu contraseña principal."},{"i":"onet","n":"Onet Poczta","d":["onet.pl","op.pl","poczta.onet.pl"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"uol","n":"UOL","d":["uol.com.br","bol.com.br"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"telstra","n":"Telstra","d":["bigpond.com","bigpond.net.au","telstra.com"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"optus","n":"Optus","d":["optusnet.com.au"],"ok":true,"h":"Funciona con la contraseña de tu correo","t":"Que sepamos, este proveedor no ofrece contraseñas de aplicación, así que Cloche usa la de tu correo. Pon una que no uses en ningún otro sitio."},{"i":"tuta","n":"Tuta","d":["tuta.com","tutanota.com","tutamail.com","tuta.io","keemail.me"],"ok":false,"h":"No es posible","t":"Este proveedor no ofrece IMAP, la conexión estándar que usa Cloche."},{"i":"hey","n":"HEY","d":["hey.com"],"ok":false,"h":"No es posible","t":"Este proveedor no ofrece IMAP, la conexión estándar que usa Cloche."}]</script>
+
+<script>
+(()=>{
+  const $=id=>document.getElementById(id),goal=n=>{if(window.datafast)try{window.datafast(n)}catch(e){}};
+  // Which country's providers to show first. Read from the browser's clock setting, on this page only: nothing is sent.
+  const near=JSON.parse($('near').textContent);
+  let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const land=near.zones[zone]||(zone.startsWith('Australia/')?'au':/^America\/(Indiana|Kentucky|North_Dakota)\//.test(zone)?'us':near.lands[((navigator.language||'').split('-')[1]||'').toLowerCase()]&&(navigator.language.split('-')[1].toLowerCase()));
+  const here=near.lands[land];
+  if(here){
+    $('works').innerHTML=here.html;
+    document.querySelectorAll('[data-local]').forEach(e=>e.textContent=here.name);
+    document.querySelectorAll('[data-cur]').forEach(e=>e.textContent=here.cur);
+  }
+
+  const say=k=>document.querySelector('[data-say="'+k+'"]').textContent;
+  const talks=[{on:'gwkc',ask:$('ask').textContent,html:$('reply').innerHTML},
+    ...[...document.querySelectorAll('[data-talk]')].map(d=>({on:d.dataset.talk,ask:d.querySelector('.q').textContent,html:d.querySelector('.r').innerHTML}))];
+  const tabs=[...document.querySelectorAll('[data-ask]')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    const k=talks[t.dataset.ask];
+    tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));
+    $('ask').textContent=k.ask;$('reply').innerHTML=k.html;
+    document.querySelectorAll('.boxes li').forEach(l=>l.classList.toggle('on',k.on.includes(l.classList[0])));
+    goal('try_example');
+  }));
+
+  // The boxes to try: each request shows what happens with what is ticked.
+  const may=k=>document.querySelector('[data-may="'+k+'"]').checked;
+  document.querySelectorAll('[data-may]').forEach(b=>b.addEventListener('change',()=>{
+    document.querySelector('[data-may="ask"]').disabled=!may('send');
+    document.querySelectorAll('[data-for]').forEach(l=>{
+      const k=l.dataset.for,ok=k==='read'||may(k),show=!ok?'no':k==='send'&&may('ask')?'ask':'yes';
+      l.classList.toggle('off',!ok);
+      l.querySelectorAll('[data-yes],[data-no],[data-ask]').forEach(p=>p.hidden=!(show in p.dataset));
+    });
+    goal('try_boxes');
+  }));
+
+  const P=JSON.parse($('pdata').textContent),box=$('found'),start=box.innerHTML;
+  const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+  const hit=(d,x)=>x.startsWith('*.')?d.endsWith(x.slice(1)):x.endsWith('.*')?d.startsWith(x.slice(0,-1)):d===x;
+  $('q').addEventListener('input',e=>{
+    const v=e.target.value.trim().toLowerCase();
+    if(v.length<2){box.innerHTML=start;return}
+    const d=v.includes('@')?v.split('@').pop():v;
+    const typing=v.includes('@')&&!/\.[a-z]{2,}$/.test(d);
+    const p=P.find(p=>p.d.some(x=>hit(d,x)))||(!v.includes('@')&&P.find(p=>p.n.toLowerCase().startsWith(v)))||(!v.includes('@')&&v.length>2&&P.find(p=>p.n.toLowerCase().includes(v)));
+    if(p){const a=el('a',p.ok?say('steps'):say('why'));a.href='/es/help/'+p.i+'/';const l=el('p','');l.append(a);box.replaceChildren(el('h3',p.n+': '+p.h),el('p',p.t),l)}
+    else if(typing)box.innerHTML=start;
+    else{const a=el('a',say('every'));a.href='/es/help/';const l=el('p','');l.append(a);box.replaceChildren(el('h3',say('maybe')),el('p',say('own')),l)}
+  });
+
+  const f=$('wait'),st=$('wstat');
+  if(!f)return;
+  try{const r=new URLSearchParams(location.search).get('ref')||(document.referrer&&new URL(document.referrer).hostname);if(r&&r!==location.hostname)$('ref').value=r.slice(0,40)}catch(e){}
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(f.dataset.ready!=='yes'){st.textContent=say('preview');return}
+    const b=f.querySelector('button');b.disabled=true;st.textContent=say('sending');
+    try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{accept:'application/json'}});if(!r.ok)throw 0;f.reset();st.textContent=say('joined');goal('waitlist_joined')}
+    catch(x){st.textContent=say('failed')}
+    b.disabled=false;
+  });
+})();
+</script>
+
+</body>
+</html>

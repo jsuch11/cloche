@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Detalles técnicos · Cloche</title>
+<meta name="description" content="Cómo funciona Cloche, qué permite cada casilla, sus límites y qué saber antes de confiar en él.">
+<meta name="theme-color" content="#ffc627">
+<meta property="og:title" content="Detalles técnicos · Cloche">
+<meta property="og:description" content="Cómo funciona Cloche, qué permite cada casilla, sus límites y qué saber antes de confiar en él.">
+<meta property="og:image" content="https://usecloche.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://usecloche.app/es/technical/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://usecloche.app/es/technical/">
+<link rel="alternate" hreflang="en" href="https://usecloche.app/technical/">
+<link rel="alternate" hreflang="de" href="https://usecloche.app/de/technical/">
+<link rel="alternate" hreflang="es" href="https://usecloche.app/es/technical/">
+<link rel="alternate" hreflang="fr" href="https://usecloche.app/fr/technical/">
+<link rel="alternate" hreflang="it" href="https://usecloche.app/it/technical/">
+<link rel="alternate" hreflang="x-default" href="https://usecloche.app/technical/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cloche.css">
+<script>window.datafast=window.datafast||function(){(window.datafast.q=window.datafast.q||[]).push(arguments)};</script>
+<script defer data-website-id="dfid_AOhH1s3A1ulXo1EHSyVFe" data-domain="usecloche.app" src="https://datafa.st/js/script.cookieless.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="230" fill="#ffc627"/>
+      <circle cx="512" cy="196" r="54" fill="#0e1a2b"/>
+      <path d="M208 722V576a304 304 0 0 1 608 0v146" fill="none" stroke="#0e1a2b" stroke-width="72"/>
+      <path d="M302 722V576a210 210 0 0 1 420 0v146z" fill="#0e1a2b"/>
+      <path d="M318 578 512 696 706 578" fill="none" stroke="#ffc627" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 806h704" stroke="#0e1a2b" stroke-width="66" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6v1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><path d="M44 21H18l5-6a3 3 0 0 0-4.5-4L8 22a4 4 0 0 0-1 2.6V33a5 5 0 0 0 5 5h12a3 3 0 0 0 0-6h1a3 3 0 0 0 0-6h1a3 3 0 0 0 1-5.8M44 21a2.5 2.5 0 0 1 0 5H27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8.5 9 4.5 9-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9m-3 0v3m-3-3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav gut"><div class="navIn">
+<a class="logo" href="/es/" aria-label="Cloche"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+<nav class="navLinks" aria-label="Páginas"><a href="/es/help/">Guías por proveedor</a><a href="/es/#pricing">Precios</a><a href="/es/mac/">Gratis para Mac</a></nav>
+<a class="btn ink navCta" href="/es/#waitlist">Únete a la lista de espera</a></div></header><main class="gut"><article class="doc"><h1>Detalles técnicos</h1>
+<p class="lead">Para quien quiera saber cómo funciona Cloche. No necesitas nada de esto para usarlo.</p>
+<h2>Conexión</h2>
+<ul class="bul">
+<li><span>Cloche es un servidor MCP remoto:</span> <code translate="no">https://app.usecloche.app/mcp</code></li>
+<li>El acceso pasa por OAuth 2.1 con PKCE. Una clave de acceso dura una hora. Puedes desconectar una app cuando quieras.</li>
+<li>Funciona con Claude (web, ordenador, móvil) y Claude Code. Todavía no con otras apps.</li>
+<li>El correo se lee por IMAP y se envía por SMTP, siempre cifrado. Se rechaza un servidor que solo ofrece un puerto sin cifrar. Los servidores y puertos están en <a href="/es/help/">la guía de cada proveedor</a>.</li>
+</ul>
+<h2>Qué permite cada casilla</h2>
+<table class="srv"><tbody>
+<tr><th scope="row">Leer</th><td translate="no">list_accounts, list_mailboxes, list_emails, search_emails, get_email, get_emails, get_thread, get_email_status, get_email_stats, find_email_folder, extract_contacts, extract_calendar, download_attachment, check_health</td></tr>
+<tr><th scope="row">Escribir borradores</th><td translate="no">save_draft, draft_reply</td></tr>
+<tr><th scope="row">Enviar</th><td translate="no">send_email, reply_email, forward_email, send_draft, schedule_send, list_scheduled_sends, cancel_scheduled_send, confirm_send</td></tr>
+<tr><th scope="row">Ordenar</th><td translate="no">archive_email, move_email, mark_email, list_labels, add_label, remove_label, create_mailbox, bulk_action</td></tr>
+<tr><th scope="row">Eliminar</th><td translate="no">delete_email, bulk_action</td></tr>
+</tbody></table>
+<p style="margin-top:16px">La casilla se comprueba en nuestro servidor en cada llamada y para cada cuenta. Una función que no está en esta lista se rechaza. Eliminar mueve un mensaje a la papelera y nunca lo borra para siempre.</p>
+<h2>Límites</h2>
+<ul class="bul">
+<li>60 peticiones por minuto y persona.</li>
+<li>50 mensajes enviados y 100 destinatarios al día, 20 destinatarios por mensaje.</li>
+<li>1000 mensajes movidos a la papelera al día.</li>
+<li>50 mensajes programados en espera, hasta con 90 días de antelación.</li>
+</ul>
+<h2>Contraseñas y datos</h2>
+<ul class="bul">
+<li>Las contraseñas de las cuentas y las firmas se cifran con AES-256-GCM, con una clave distinta para cada persona. La clave principal se queda en nuestro servidor y no está en la base de datos.</li>
+<li>El correo se lee en directo. No hay copia duradera ni índice de búsqueda.</li>
+<li>Un mensaje que espera tu sí queda en memoria 30 minutos como máximo. En un mensaje programado, el texto se queda en tus borradores, y nosotros guardamos la hora, los destinatarios y el asunto, cifrados.</li>
+<li>El historial guarda la acción, la app, la cuenta y la hora durante 30 días. No contiene asuntos, destinatarios ni texto.</li>
+<li>El servidor está en Infomaniak, en Suiza, y la base de datos en Supabase, en Zúrich. Las demás empresas figuran en <a href="/privacy/">Privacidad</a>.</li>
+</ul>
+<h2>Qué saber antes de confiar</h2>
+<ul class="bul">
+<li>Los proveedores no ofrecen contraseñas limitadas a la lectura. Es Cloche quien hace respetar las casillas, no tu proveedor. Quien controle nuestro servidor podría técnicamente llegar a las cuentas conectadas.</li>
+<li>«Preguntarme antes de cada mensaje» depende de que Claude te enseñe el mensaje y transmita tu respuesta. Si de una cuenta nunca debe salir nada, deja «Enviar» vacío.</li>
+<li>Ninguna empresa externa ha probado todavía la seguridad de Cloche.</li>
+<li>Una respuesta va a la dirección del remitente, aunque el mensaje pida responder a otra. No cita el original. No se pueden adjuntar archivos nuevos, y un borrador que contiene archivos no se envía.</li>
+</ul>
+<h2>Código abierto</h2>
+<p>El motor de correo es <a href="https://github.com/codefuturist/email-mcp">email-mcp</a> 0.6.0, sin modificar (LGPL-3.0). La versión para Mac es <a href="https://github.com/jsuch11/cloche">pública</a>, con licencia MIT. El código del servicio alojado no es público.</p>
+<h2>Informar de un problema de seguridad</h2>
+<p>Escribe a <a href="mailto:hello@usecloche.app?subject=Security">hello@usecloche.app</a> con «Security» en el asunto. No lo publiques, por favor, antes de que hayamos tenido tiempo de arreglarlo.</p>
+</article></main><footer class="gut">
+  <div class="wrap footIn">
+    <div><a class="logo" href="/es/" aria-label="Cloche, inicio"><svg aria-hidden="true"><use href="#mark"/></svg><b>Cloche</b></a>
+      <p>Tus cuentas de correo en Claude, con un límite para cada una. Hecho en Suiza por el creador de <a href="https://getheadroom.run" style="text-decoration:underline">Headroom</a>.</p></div>
+    <div><h4>Cloche</h4><ul><li><a href="/es/#limits">Qué puede hacer Claude</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/es/mac/">Gratis para Mac</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="/es/help/">Guías por proveedor</a></li><li><a href="/es/#faq">Preguntas frecuentes</a></li><li><a href="/es/technical/">Detalles técnicos</a></li><li><a href="https://github.com/jsuch11/cloche/issues">Informar de un problema</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacidad</a></li><li><a href="/terms/">Condiciones</a></li></ul></div>
+  </div>
+  <nav class="wrap langs" aria-label="Language" translate="no"><a href="/technical/" lang="en" hreflang="en" data-lang="en">English</a><a href="/de/technical/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="/es/technical/" lang="es" hreflang="es" data-lang="es" aria-current="true">Español</a><a href="/fr/technical/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="/it/technical/" lang="it" hreflang="it" data-lang="it">Italiano</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('cloche-lang',a.dataset.lang)}catch(e){}}))</script>
+  <div class="wrap legal"><span>S. Ventures Sàrl. Sin relación con Anthropic, Google, Microsoft, Apple ni ningún proveedor de correo.</span><span>Las conversaciones y los remitentes de los ejemplos son inventados.</span></div>
+</footer>
+</body>
+</html>
